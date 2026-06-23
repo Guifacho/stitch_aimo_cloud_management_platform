@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AIMO-Cloud | Multi-Objective Decision Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#e9b3ff",
+                    "on-secondary-fixed-variant": "#7200a3",
+                    "on-secondary-fixed": "#310048",
+                    "on-error": "#690005",
+                    "tertiary-fixed": "#63f7ff",
+                    "tertiary-fixed-dim": "#00dce5",
+                    "surface-container-lowest": "#0b0e16",
+                    "surface-bright": "#363942",
+                    "surface-container-highest": "#31353d",
+                    "tertiary-container": "#00a1a7",
+                    "surface-variant": "#31353d",
+                    "secondary-fixed": "#f6d9ff",
+                    "surface-container-low": "#181c23",
+                    "surface-container": "#1c2028",
+                    "surface-dim": "#10131b",
+                    "on-surface": "#e0e2ed",
+                    "tertiary": "#00dce5",
+                    "on-primary-fixed-variant": "#004493",
+                    "primary-fixed-dim": "#adc6ff",
+                    "inverse-surface": "#e0e2ed",
+                    "outline": "#8b90a0",
+                    "on-primary": "#002e69",
+                    "secondary-container": "#7d01b1",
+                    "inverse-on-surface": "#2d3039",
+                    "on-secondary": "#510074",
+                    "surface-container-high": "#272a32",
+                    "on-tertiary-fixed-variant": "#004f53",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#adc6ff",
+                    "outline-variant": "#414755",
+                    "background": "#10131b",
+                    "secondary-fixed-dim": "#e9b3ff",
+                    "on-tertiary": "#003739",
+                    "surface": "#10131b",
+                    "on-primary-fixed": "#001a41",
+                    "primary-container": "#4b8eff",
+                    "on-tertiary-fixed": "#002021",
+                    "on-primary-container": "#00285c",
+                    "on-tertiary-container": "#002f32",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed": "#d8e2ff",
+                    "on-background": "#e0e2ed",
+                    "primary": "#adc6ff",
+                    "error-container": "#93000a",
+                    "on-surface-variant": "#c1c6d7",
+                    "inverse-primary": "#005bc1",
+                    "on-secondary-container": "#e5a9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "gutter": "24px",
+                    "container-max": "1600px",
+                    "xs": "4px",
+                    "unit": "4px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Geist"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Geist"],
+                    "code-md": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "label-caps": ["JetBrains Mono"],
+                    "headline-lg": ["Geist"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "code-md": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(22, 27, 34, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+        .ambient-glow-cyan {
+            background: radial-gradient(circle, rgba(0, 220, 229, 0.15) 0%, transparent 70%);
+        }
+        .ambient-glow-purple {
+            background: radial-gradient(circle, rgba(233, 179, 255, 0.1) 0%, transparent 70%);
+        }
+        .pulse-line {
+            stroke-dasharray: 4, 12;
+            animation: pulse-flow 2s linear infinite;
+        }
+        @keyframes pulse-flow {
+            to { stroke-dashoffset: -16; }
+        }
+        .radar-grid { stroke: rgba(139, 144, 160, 0.2); }
+        .data-point:hover { filter: drop-shadow(0 0 8px #00dce5); }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md selection:bg-primary selection:text-on-primary">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full z-50 flex flex-col bg-surface-container-low/80 backdrop-blur-xl h-screen w-20 hover:w-64 transition-all duration-300 border-r border-white/10 shadow-xl group">
+<div class="flex items-center px-6 py-8 overflow-hidden whitespace-nowrap">
+<span class="material-symbols-outlined text-primary text-4xl mr-4" style="font-variation-settings: 'FILL' 1;">hub</span>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity">
+<h1 class="font-display-lg text-display-lg font-bold text-primary tracking-tighter">AIMO-Cloud</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Autonomous Core v2.4</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<!-- Monitoring -->
+<a class="flex items-center p-3 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-white/5 hover:text-primary group/item" href="#">
+<span class="material-symbols-outlined mr-4">analytics</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps text-label-caps">Monitoring</span>
+</a>
+<!-- Risk Intel -->
+<a class="flex items-center p-3 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-white/5 hover:text-primary group/item" href="#">
+<span class="material-symbols-outlined mr-4">psychology</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps text-label-caps">Risk Intel</span>
+</a>
+<!-- Decision - ACTIVE -->
+<a class="flex items-center p-3 rounded-xl transition-all duration-200 text-primary border-r-2 border-primary bg-primary/10 group/item" href="#">
+<span class="material-symbols-outlined mr-4">hub</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps text-label-caps">Decision</span>
+</a>
+<!-- Migration -->
+<a class="flex items-center p-3 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-white/5 hover:text-primary group/item" href="#">
+<span class="material-symbols-outlined mr-4">settings_input_component</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps text-label-caps">Migration</span>
+</a>
+<!-- Maintenance -->
+<a class="flex items-center p-3 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-white/5 hover:text-primary group/item" href="#">
+<span class="material-symbols-outlined mr-4">auto_fix_high</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps text-label-caps">Maintenance</span>
+</a>
+<!-- Governance -->
+<a class="flex items-center p-3 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-white/5 hover:text-primary group/item" href="#">
+<span class="material-symbols-outlined mr-4">gavel</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps text-label-caps">Governance</span>
+</a>
+</nav>
+<div class="p-4 border-t border-white/5 space-y-2">
+<a class="flex items-center p-3 rounded-xl text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-4">shield</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps text-label-caps">Security</span>
+</a>
+<a class="flex items-center p-3 rounded-xl text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-4">help_center</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps text-label-caps">Support</span>
+</a>
+<div class="mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-full bg-primary text-on-primary font-label-caps text-label-caps py-3 rounded-lg hover:brightness-110 transition-all">Deploy Instance</button>
+</div>
+</div>
+</aside>
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 right-0 left-20 z-40 flex justify-between items-center px-lg h-16 bg-surface-container-lowest/50 backdrop-blur-md border-b border-white/5">
+<div class="flex items-center space-x-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">AIMO-Cloud Dashboard</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary font-code-md text-code-md border border-tertiary/30">LAYER 3</span>
+</div>
+<div class="flex items-center space-x-lg">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="bg-surface-container border-none rounded-full pl-10 pr-4 py-1.5 w-64 focus:ring-1 focus:ring-primary text-sm" placeholder="Search objectives..." type="text"/>
+</div>
+<div class="flex items-center space-x-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-tertiary transition-colors scale-95 active:scale-100">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-tertiary transition-colors scale-95 active:scale-100">settings</button>
+<button class="material-symbols-outlined text-primary hover:text-tertiary transition-colors scale-95 active:scale-100">cloud_done</button>
+</div>
+<div class="flex items-center space-x-3 border-l border-white/10 pl-md">
+<div class="text-right">
+<p class="font-label-caps text-label-caps text-on-surface">SYS_ADMIN_01</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Master Auth</p>
+</div>
+<div class="h-8 w-8 rounded-full bg-gradient-to-tr from-primary to-secondary p-[1px]">
+<div class="h-full w-full rounded-full bg-surface-container-lowest flex items-center justify-center overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="A futuristic portrait of a technical system administrator, wearing high-tech sleek glass eyewear that reflects digital data interfaces, set against a dark, moody cyber-operations background with soft blue and violet ambient glows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7MKB7scHpXrw_YBy0DJDhcccZtQULkF-xHh3tfOK80qTE8-s2u4o5_mMOJsCb2zGlkpS80xuNKMWg9sQqwP4MycPS92tvjScwFS9z9McDXoT_YuNkhGBp8h-GEuj7R6g1Swtkqrk4ozvpHYk1NfqTFW0E1js31PzFEo2BKi1fKWJHidkwfR_x-_svHyfB7OBaW1hcE0252yjthxYlbUn6Rwnr1ggj-lid80jb0QP7EfU6i7d0xTO4goEVW_97x0AQd-VUDyqxY2YX"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-20 pt-24 pb-12 px-lg max-w-container-max mx-auto">
+<!-- Header Section -->
+<div class="mb-xl">
+<div class="flex items-end justify-between mb-sm">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Multi-Objective Decision Engine</h2>
+<p class="font-body-md text-on-surface-variant max-w-2xl mt-2">NSGA-II Metaheuristic optimization identifying non-dominated strategy fronts for autonomous cloud orchestration.</p>
+</div>
+<div class="flex space-x-4">
+<button class="px-lg py-2 border border-primary/40 rounded-lg text-primary font-label-caps text-label-caps hover:bg-primary/10 transition-colors flex items-center">
+<span class="material-symbols-outlined mr-2 text-sm">refresh</span> RE-RUN OPTIMIZER
+                    </button>
+<button class="px-lg py-2 bg-primary text-on-primary rounded-lg font-label-caps text-label-caps hover:brightness-110 transition-all flex items-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined mr-2 text-sm">check_circle</span> EXECUTE SELECTED
+                    </button>
+</div>
+</div>
+</div>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-xl">
+<div class="glass-card p-lg rounded-xl">
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant">GENERATION COUNT</span>
+<span class="material-symbols-outlined text-tertiary">history_edu</span>
+</div>
+<div class="flex items-baseline space-x-2">
+<span class="font-display-lg text-headline-lg text-on-surface">2,450</span>
+<span class="text-xs text-tertiary">+12% vs last run</span>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-3/4 animate-pulse"></div>
+</div>
+</div>
+<div class="glass-card p-lg rounded-xl">
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant">POPULATION SIZE</span>
+<span class="material-symbols-outlined text-secondary">groups_3</span>
+</div>
+<div class="flex items-baseline space-x-2">
+<span class="font-display-lg text-headline-lg text-on-surface">1,024</span>
+<span class="text-xs text-on-surface-variant">Optimal range</span>
+</div>
+<div class="mt-4 flex space-x-1">
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary/30 rounded-full"></div>
+</div>
+</div>
+<div class="glass-card p-lg rounded-xl">
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant">CONVERGENCE RATE</span>
+<span class="material-symbols-outlined text-primary">trending_down</span>
+</div>
+<div class="flex items-baseline space-x-2">
+<span class="font-display-lg text-headline-lg text-on-surface">0.0034</span>
+<span class="text-xs text-primary">Stable</span>
+</div>
+<div class="mt-4 text-[10px] font-code-md text-on-surface-variant">EPSILON_DELTA_METRIC_PASS</div>
+</div>
+<div class="glass-card p-lg rounded-xl">
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant">HYPERVOLUME INDICATOR</span>
+<span class="material-symbols-outlined text-tertiary">polyline</span>
+</div>
+<div class="flex items-baseline space-x-2">
+<span class="font-display-lg text-headline-lg text-on-surface">0.892</span>
+<span class="text-xs text-tertiary">Maximized</span>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-tertiary w-[89.2%]"></div>
+</div>
+</div>
+</div>
+<!-- Core Visualizations Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Pareto Front (Main Feature) -->
+<div class="col-span-12 lg:col-span-8 glass-card rounded-xl min-h-[500px] flex flex-col p-lg relative overflow-hidden">
+<div class="absolute inset-0 ambient-glow-cyan"></div>
+<div class="flex justify-between items-center mb-lg relative z-10">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Interactive Pareto Front</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">OBJ-1: Reliability vs OBJ-2: Resource Cost</p>
+</div>
+<div class="flex items-center space-x-4">
+<div class="flex items-center space-x-2">
+<span class="w-3 h-3 rounded-full bg-primary shadow-sm shadow-primary"></span>
+<span class="font-label-caps text-[10px] text-on-surface">NON-DOMINATED</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="w-3 h-3 rounded-full bg-surface-container-high border border-white/20"></span>
+<span class="font-label-caps text-[10px] text-on-surface">DOMINATED</span>
+</div>
+</div>
+</div>
+<div class="flex-1 relative z-10 flex items-center justify-center p-xl">
+<!-- High Fidelity 3D/2D Simulation -->
+<div class="w-full h-full relative">
+<!-- Grid Lines -->
+<div class="absolute inset-0 border-l border-b border-white/10 flex flex-col justify-between">
+<div class="border-t border-white/5 w-full h-px"></div>
+<div class="border-t border-white/5 w-full h-px"></div>
+<div class="border-t border-white/5 w-full h-px"></div>
+<div class="border-t border-white/5 w-full h-px"></div>
+</div>
+<!-- Data Points (Static Simulation) -->
+<div class="absolute inset-0">
+<!-- Selected Point -->
+<div class="absolute bottom-[75%] left-[82%] group cursor-pointer">
+<div class="w-6 h-6 rounded-full bg-tertiary/20 flex items-center justify-center animate-ping absolute -inset-0"></div>
+<div class="w-6 h-6 rounded-full bg-tertiary border-2 border-white flex items-center justify-center relative z-10">
+<span class="material-symbols-outlined text-black text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-surface-container-highest border border-tertiary/50 p-2 rounded whitespace-nowrap shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity z-50">
+<p class="font-label-caps text-[10px] text-tertiary">STRATEGY A-4 (SELECTED)</p>
+<p class="font-code-md text-[10px] text-white">Rel: 99.99% | Cost: $0.24/hr</p>
+</div>
+</div>
+<!-- Pareto Line -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none overflow-visible">
+<path d="M 50 450 Q 150 400 300 300 T 800 100" fill="none" stroke="rgba(0, 220, 225, 0.5)" stroke-dasharray="8 8" stroke-width="2"></path>
+<!-- Points along the front -->
+<circle class="data-point transition-all" cx="100" cy="420" fill="#adc6ff" r="4"></circle>
+<circle class="data-point transition-all" cx="250" cy="350" fill="#adc6ff" r="4"></circle>
+<circle class="data-point transition-all" cx="450" cy="220" fill="#adc6ff" r="4"></circle>
+<circle class="data-point transition-all" cx="680" cy="140" fill="#adc6ff" r="4"></circle>
+</svg>
+</div>
+<!-- Axis Labels -->
+<div class="absolute -left-12 top-1/2 -rotate-90 text-[10px] font-label-caps text-on-surface-variant tracking-widest">RELIABILITY_PERCENTILE</div>
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] font-label-caps text-on-surface-variant tracking-widest">NORMALIZED_COMPUTE_COST</div>
+</div>
+</div>
+<div class="absolute bottom-4 left-4 p-4 glass-card border-none bg-surface-container/40 rounded-lg">
+<p class="font-code-md text-[10px] text-tertiary mb-1">OPTIMIZER_LOG_LIVE</p>
+<div class="space-y-1 font-code-md text-[9px] text-on-surface-variant">
+<p>&gt; Generation 2450 complete.</p>
+<p>&gt; 42 non-dominated solutions found.</p>
+<p>&gt; Selection criteria: 'Safety-Critical Balanced'.</p>
+</div>
+</div>
+</div>
+<!-- Radar Chart (Comparison) -->
+<div class="col-span-12 lg:col-span-4 glass-card rounded-xl p-lg flex flex-col relative overflow-hidden">
+<div class="absolute inset-0 ambient-glow-purple opacity-50"></div>
+<div class="mb-lg relative z-10">
+<h3 class="font-headline-md text-headline-md text-on-surface">Strategy Profiling</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Cross-Dimension Performance</p>
+</div>
+<div class="flex-1 flex items-center justify-center relative z-10">
+<svg class="w-64 h-64 drop-shadow-2xl" viewbox="0 0 200 200">
+<!-- Background Pentagons -->
+<polygon class="radar-grid" fill="none" points="100,20 180,80 150,170 50,170 20,80"></polygon>
+<polygon class="radar-grid" fill="none" points="100,40 164,88 140,154 60,154 36,88"></polygon>
+<polygon class="radar-grid" fill="none" points="100,60 148,96 130,138 70,138 52,96"></polygon>
+<!-- Labels -->
+<text class="fill-on-surface-variant font-label-caps" font-size="8" text-anchor="middle" x="100" y="15">AVAILABILITY</text>
+<text class="fill-on-surface-variant font-label-caps" font-size="8" text-anchor="start" x="195" y="80">SECURITY</text>
+<text class="fill-on-surface-variant font-label-caps" font-size="8" text-anchor="middle" x="155" y="185">COST</text>
+<text class="fill-on-surface-variant font-label-caps" font-size="8" text-anchor="middle" x="45" y="185">MIGRATION</text>
+<text class="fill-on-surface-variant font-label-caps" font-size="8" text-anchor="end" x="5" y="80">ENERGY</text>
+<!-- Selected Data (A-4) -->
+<polygon fill="rgba(0, 220, 225, 0.2)" points="100,30 170,85 130,160 80,155 40,85" stroke="#00dce5" stroke-width="2"></polygon>
+<!-- Benchmark (Candidate A-2) -->
+<polygon fill="rgba(233, 179, 255, 0.1)" points="100,50 140,90 145,165 60,160 30,70" stroke="#e9b3ff" stroke-dasharray="2 2" stroke-width="1.5"></polygon>
+</svg>
+</div>
+<div class="mt-lg grid grid-cols-2 gap-4 relative z-10">
+<div class="flex items-center space-x-2">
+<div class="w-3 h-1 bg-tertiary"></div>
+<span class="text-[10px] font-label-caps text-on-surface">STRAT A-4 (ACTIVE)</span>
+</div>
+<div class="flex items-center space-x-2">
+<div class="w-3 h-1 border-t border-dashed border-secondary"></div>
+<span class="text-[10px] font-label-caps text-on-surface">STRAT A-2 (PREV)</span>
+</div>
+</div>
+</div>
+<!-- Strategy Selection Matrix -->
+<div class="col-span-12 lg:col-span-7 glass-card rounded-xl p-lg">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Strategy Selection Matrix</h3>
+<div class="flex space-x-2">
+<span class="px-2 py-1 bg-white/5 rounded border border-white/10 text-[10px] font-code-md text-on-surface-variant">SORT: DOMINANCE_DESC</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead>
+<tr class="text-left border-b border-white/5">
+<th class="pb-4 font-label-caps text-[10px] text-on-surface-variant tracking-widest">STRATEGY_ID</th>
+<th class="pb-4 font-label-caps text-[10px] text-on-surface-variant tracking-widest text-right">RELIABILITY</th>
+<th class="pb-4 font-label-caps text-[10px] text-on-surface-variant tracking-widest text-right">RESOURCE_COST</th>
+<th class="pb-4 font-label-caps text-[10px] text-on-surface-variant tracking-widest text-right">SECURITY_SCORE</th>
+<th class="pb-4 font-label-caps text-[10px] text-on-surface-variant tracking-widest text-right">ACTION</th>
+</tr>
+</thead>
+<tbody class="font-code-md text-sm">
+<tr class="border-b border-white/5 bg-primary/5">
+<td class="py-4 flex items-center">
+<span class="w-2 h-2 rounded-full bg-tertiary mr-3 shadow-glow shadow-tertiary"></span>
+<span class="text-on-surface font-bold">A-4 <span class="ml-2 text-[9px] px-1 bg-tertiary text-black rounded">SELECTED</span></span>
+</td>
+<td class="py-4 text-right text-tertiary">99.998%</td>
+<td class="py-4 text-right text-on-surface-variant">$0.24/h</td>
+<td class="py-4 text-right text-on-surface">0.94</td>
+<td class="py-4 text-right">
+<span class="material-symbols-outlined text-tertiary cursor-pointer">check_circle</span>
+</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="py-4 flex items-center">
+<span class="w-2 h-2 rounded-full bg-primary/40 mr-3"></span>
+<span class="text-on-surface-variant">A-12</span>
+</td>
+<td class="py-4 text-right text-on-surface-variant">98.450%</td>
+<td class="py-4 text-right text-tertiary">$0.18/h</td>
+<td class="py-4 text-right text-on-surface">0.82</td>
+<td class="py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">visibility</span>
+</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="py-4 flex items-center">
+<span class="w-2 h-2 rounded-full bg-primary/40 mr-3"></span>
+<span class="text-on-surface-variant">B-03</span>
+</td>
+<td class="py-4 text-right text-on-surface-variant">99.999%</td>
+<td class="py-4 text-right text-on-surface-variant">$0.82/h</td>
+<td class="py-4 text-right text-on-surface">0.98</td>
+<td class="py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">visibility</span>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="py-4 flex items-center">
+<span class="w-2 h-2 rounded-full bg-primary/40 mr-3"></span>
+<span class="text-on-surface-variant">C-21</span>
+</td>
+<td class="py-4 text-right text-on-surface-variant">97.200%</td>
+<td class="py-4 text-right text-on-surface-variant">$0.12/h</td>
+<td class="py-4 text-right text-on-surface">0.65</td>
+<td class="py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">visibility</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Decision Rationale -->
+<div class="col-span-12 lg:col-span-5 glass-card rounded-xl p-lg flex flex-col">
+<div class="mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Decision Rationale</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">AI-Synthesized Contextual Explanation</p>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-lg p-md border-l-4 border-tertiary">
+<div class="flex items-center space-x-2 mb-4">
+<span class="material-symbols-outlined text-tertiary animate-pulse">auto_awesome</span>
+<span class="font-label-caps text-label-caps text-tertiary">AIMO_ADVISOR_V2</span>
+</div>
+<p class="text-on-surface-variant leading-relaxed text-sm mb-4">
+                        Strategy <span class="text-tertiary font-bold">A-4</span> was selected by the NSGA-II algorithm as the optimal solution for current workload <span class="text-on-surface font-mono">SYS-PROD-DELTA</span>. 
+                    </p>
+<ul class="space-y-3 text-sm">
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary text-lg mr-2">adjust</span>
+<span>Achieved a <span class="text-white">99.998% Reliability Rating</span>, meeting the Tier-1 requirement while reducing cost-to-serve by 14%.</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary text-lg mr-2">adjust</span>
+<span>Maintained a <span class="text-white">98% Energy Efficiency</span> ratio, aligning with the Green Cloud Sustainability Directive.</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary text-lg mr-2">adjust</span>
+<span>Minimized <span class="text-white">Migration Latency</span> to 240ms, preventing user-facing micro-stutter during node re-allocation.</span>
+</li>
+</ul>
+</div>
+<div class="mt-lg pt-lg border-t border-white/5">
+<div class="flex justify-between items-center mb-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant">CONFIDENCE SCORE</span>
+<span class="font-code-md text-tertiary">0.984</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-tertiary w-[98.4%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- System Flow Architecture (Micro-interaction) -->
+<div class="mt-xl glass-card rounded-xl p-lg">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-lg tracking-[0.2em]">DECISION_FLOW_PIPELINE</h3>
+<div class="flex flex-col md:flex-row items-center justify-between gap-gutter opacity-60 hover:opacity-100 transition-opacity">
+<div class="flex-1 text-center">
+<div class="w-16 h-16 rounded-full border border-primary/30 mx-auto flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-primary">data_object</span>
+</div>
+<p class="font-label-caps text-[10px] text-on-surface">DATA_INGEST</p>
+</div>
+<div class="w-12 h-px bg-gradient-to-r from-primary to-secondary hidden md:block"></div>
+<div class="flex-1 text-center">
+<div class="w-16 h-16 rounded-full border border-secondary/30 mx-auto flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-secondary">calculate</span>
+</div>
+<p class="font-label-caps text-[10px] text-on-surface">NSGA-II_PROCESS</p>
+</div>
+<div class="w-12 h-px bg-gradient-to-r from-secondary to-tertiary hidden md:block"></div>
+<div class="flex-1 text-center relative">
+<div class="w-16 h-16 rounded-full border border-tertiary mx-auto flex items-center justify-center mb-2 bg-tertiary/10">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<p class="font-label-caps text-[10px] text-tertiary font-bold">PARETO_SELECTION</p>
+</div>
+<div class="w-12 h-px bg-gradient-to-r from-tertiary to-primary hidden md:block"></div>
+<div class="flex-1 text-center">
+<div class="w-16 h-16 rounded-full border border-primary/30 mx-auto flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-primary">rocket_launch</span>
+</div>
+<p class="font-label-caps text-[10px] text-on-surface">DEPLOYMENT_READY</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Background Decoration -->
+<div class="fixed inset-0 pointer-events-none -z-10">
+
+</div>
+<script>
+        // Simple micro-interactions for the matrix rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateX(4px)';
+                row.style.transition = 'transform 0.2s ease-out';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AIMO-Cloud | Export Compliance Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#f6d9ff",
+                    "surface-container-low": "#181c23",
+                    "surface-container-high": "#272a32",
+                    "on-error": "#690005",
+                    "surface-variant": "#31353d",
+                    "on-tertiary-fixed": "#002021",
+                    "on-primary-fixed-variant": "#004493",
+                    "error-container": "#93000a",
+                    "surface-tint": "#adc6ff",
+                    "surface-container": "#1c2028",
+                    "inverse-on-surface": "#2d3039",
+                    "surface-container-highest": "#31353d",
+                    "on-surface-variant": "#c1c6d7",
+                    "primary-fixed": "#d8e2ff",
+                    "surface-bright": "#363942",
+                    "on-tertiary-fixed-variant": "#004f53",
+                    "on-primary-container": "#00285c",
+                    "primary-fixed-dim": "#adc6ff",
+                    "inverse-primary": "#005bc1",
+                    "background": "#10131b",
+                    "outline": "#8b90a0",
+                    "tertiary-container": "#00a1a7",
+                    "surface-dim": "#10131b",
+                    "secondary-container": "#7d01b1",
+                    "surface-container-lowest": "#0b0e16",
+                    "secondary": "#e9b3ff",
+                    "on-secondary-fixed": "#310048",
+                    "on-surface": "#e0e2ed",
+                    "primary": "#adc6ff",
+                    "on-secondary-container": "#e5a9ff",
+                    "tertiary-fixed-dim": "#00dce5",
+                    "on-error-container": "#ffdad6",
+                    "error": "#ffb4ab",
+                    "surface": "#10131b",
+                    "on-primary-fixed": "#001a41",
+                    "primary-container": "#4b8eff",
+                    "secondary-fixed-dim": "#e9b3ff",
+                    "on-tertiary-container": "#002f32",
+                    "on-primary": "#002e69",
+                    "on-tertiary": "#003739",
+                    "tertiary-fixed": "#63f7ff",
+                    "tertiary": "#00dce5",
+                    "inverse-surface": "#e0e2ed",
+                    "outline-variant": "#414755",
+                    "on-secondary": "#510074",
+                    "on-background": "#e0e2ed",
+                    "on-secondary-fixed-variant": "#7200a3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "lg": "24px",
+                    "gutter": "24px",
+                    "xl": "40px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "container-max": "1600px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Geist"],
+                    "code-md": ["JetBrains Mono"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "label-caps": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "code-md": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(22, 27, 34, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-border-cyan {
+            border: 1px solid;
+            border-image-source: linear-gradient(135deg, rgba(173, 198, 255, 0.4) 0%, rgba(173, 198, 255, 0) 100%);
+            border-image-slice: 1;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .document-paper {
+            background: #ffffff;
+            color: #0b0e16;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #31353d; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-hidden">
+<!-- SideNavBar (from JSON) -->
+<nav class="fixed left-0 top-0 h-full z-50 flex flex-col bg-surface-container-low/80 backdrop-blur-xl h-screen w-20 hover:w-64 transition-all duration-300 border-r border-white/10 group shadow-xl">
+<div class="flex flex-col h-full py-lg">
+<div class="px-md mb-xl flex items-center gap-md">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-primary">hub</span>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+<h1 class="font-display-lg text-[20px] font-bold text-primary tracking-tighter">AIMO-Cloud</h1>
+<p class="text-[10px] text-on-surface-variant font-label-caps">v2.4 CORE</p>
+</div>
+</div>
+<div class="flex-1 space-y-sm px-sm">
+<a class="flex items-center gap-md p-md rounded-lg transition-all duration-200 ease-in-out text-on-surface-variant hover:bg-white/5 hover:text-primary" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-label-caps">Monitoring</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg transition-all duration-200 ease-in-out text-on-surface-variant hover:bg-white/5 hover:text-primary" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-label-caps">Risk Intel</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg transition-all duration-200 ease-in-out text-on-surface-variant hover:bg-white/5 hover:text-primary" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-label-caps">Decision</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg transition-all duration-200 ease-in-out text-primary border-r-2 border-primary bg-primary/10" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-label-caps">Governance</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg transition-all duration-200 ease-in-out text-on-surface-variant hover:bg-white/5 hover:text-primary" href="#">
+<span class="material-symbols-outlined">settings_input_component</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-label-caps">Migration</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg transition-all duration-200 ease-in-out text-on-surface-variant hover:bg-white/5 hover:text-primary" href="#">
+<span class="material-symbols-outlined">auto_fix_high</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-label-caps">Maintenance</span>
+</a>
+</div>
+<div class="px-sm space-y-sm mt-auto">
+<a class="flex items-center gap-md p-md rounded-lg transition-all duration-200 ease-in-out text-on-surface-variant hover:bg-white/5 hover:text-primary" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-label-caps">Security</span>
+</a>
+<div class="pt-sm border-t border-white/5">
+<div class="flex items-center gap-md p-md">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex-shrink-0">
+<img class="w-full h-full rounded-full border border-primary/20" data-alt="Close-up portrait of a technical infrastructure administrator wearing modern tech-wear, set against a background of glowing server racks in a deep blue data center. The lighting is cold and precise, reflecting off minimalist glass surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTvuZd7TrxBvxNMnWrLRNM9Y0MwNTBj_ETu0xlQ3V3MXFo-frDNBu2IKr6AaCvMcydBGnQWjrqeBPzSwUdy21E9VhgBjEn5CSDpF0qXxKpTgHOiv-iNRCWKODwuJd1YRS54rWG6B4LQJl68_FfkMAxr200VuJ9suVx0R37QYfBZZ1LvUjQYrj8x-hBD7TeDS9tFjMb8-O0GKEIEoIaCNaQ61QpnDvKRuX_4noeSN6-mJQalgWSAmqFw6pmnlJYFEF2jfffWmHUp9FM"/>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity overflow-hidden">
+<p class="text-[12px] font-bold truncate">Admin_Core_01</p>
+<p class="text-[10px] text-primary truncate">Root Access</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- TopNavBar (from JSON) -->
+<header class="fixed top-0 right-0 left-20 z-40 flex justify-between items-center px-lg w-[calc(100%-5rem)] h-16 border-b border-white/5 bg-surface-container-lowest/50 backdrop-blur-md">
+<div class="flex items-center gap-md">
+<nav class="flex items-center gap-xs text-on-surface-variant text-[12px] font-label-caps">
+<a class="hover:text-primary transition-colors" href="#">Layer 6</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Export Compliance Report</span>
+</nav>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="bg-surface-container-high/40 border border-white/10 rounded-full pl-10 pr-lg py-1.5 text-sm w-64 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Search logs..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-tertiary transition-colors scale-95 active:scale-100">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-tertiary transition-colors scale-95 active:scale-100">settings</button>
+<button class="material-symbols-outlined text-primary hover:text-tertiary transition-colors scale-95 active:scale-100">cloud_done</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-20 pt-16 h-screen flex overflow-hidden">
+<!-- Left: PDF Preview Container -->
+<div class="flex-1 bg-surface-container-lowest p-lg overflow-y-auto flex justify-center">
+<div class="w-full max-w-4xl space-y-lg">
+<!-- Document Preview -->
+<div class="document-paper min-h-[1200px] w-full p-xl flex flex-col font-body-md animate-in fade-in slide-in-from-bottom-4 duration-700">
+<!-- PDF Header -->
+<div class="flex justify-between items-start border-b-2 border-black/10 pb-lg mb-xl">
+<div class="space-y-sm">
+<h2 class="text-display-lg text-[28px] font-bold leading-none tracking-tight">COMPLIANCE REPORT</h2>
+<p class="text-[12px] font-bold text-slate-500 uppercase tracking-widest font-label-caps">AIMO-Cloud Governance Engine</p>
+<div class="pt-md">
+<div class="bg-emerald-500 text-white inline-flex items-center px-md py-1 rounded text-[12px] font-bold">
+<span class="material-symbols-outlined text-[16px] mr-1">verified</span>
+                                    100% CERTIFIED OPERATIONAL
+                                </div>
+</div>
+</div>
+<div class="text-right text-[12px] text-slate-400 font-code-md">
+<p>REF: #ACC-4902-TRX</p>
+<p>DATE: 2024-05-24 14:22:01 UTC</p>
+<p>SYSTEM: AUTONOMOUS CORE V2.4</p>
+</div>
+</div>
+<!-- Executive Summary Section -->
+<div class="mb-xl">
+<h3 class="text-headline-md text-slate-900 border-l-4 border-primary-container pl-md mb-md">01. EXECUTIVE SUMMARY</h3>
+<p class="text-slate-600 text-body-md leading-relaxed">
+                            This document serves as the primary governance artifact for AIMO-Cloud Autonomous Core v2.4. All system decisions during the evaluation period (Last 72 hours) have been cross-referenced against the Unified Governance Framework (UGF). The core continues to exhibit 0% hallucination drift and 100% adherence to defined policy constraints across all active production clusters.
+                        </p>
+</div>
+<!-- Regulatory Breakdown Grid -->
+<div class="grid grid-cols-3 gap-lg mb-xl">
+<div class="border border-slate-200 p-md rounded-lg">
+<p class="text-[10px] font-bold text-slate-400 mb-xs uppercase font-label-caps">Framework</p>
+<p class="text-slate-900 font-bold mb-md">GDPR / DPA</p>
+<div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden mb-sm">
+<div class="h-full bg-emerald-500 w-[100%]"></div>
+</div>
+<div class="flex justify-between text-[11px] font-bold">
+<span class="text-emerald-600">PASSED</span>
+<span class="text-slate-500">100/100</span>
+</div>
+</div>
+<div class="border border-slate-200 p-md rounded-lg">
+<p class="text-[10px] font-bold text-slate-400 mb-xs uppercase font-label-caps">Framework</p>
+<p class="text-slate-900 font-bold mb-md">ISO 27001:2022</p>
+<div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden mb-sm">
+<div class="h-full bg-emerald-500 w-[98%]"></div>
+</div>
+<div class="flex justify-between text-[11px] font-bold">
+<span class="text-emerald-600">PASSED</span>
+<span class="text-slate-500">98/100</span>
+</div>
+</div>
+<div class="border border-slate-200 p-md rounded-lg">
+<p class="text-[10px] font-bold text-slate-400 mb-xs uppercase font-label-caps">Framework</p>
+<p class="text-slate-900 font-bold mb-md">NIST CSF v2.0</p>
+<div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden mb-sm">
+<div class="h-full bg-emerald-500 w-[100%]"></div>
+</div>
+<div class="flex justify-between text-[11px] font-bold">
+<span class="text-emerald-600">PASSED</span>
+<span class="text-slate-500">100/100</span>
+</div>
+</div>
+</div>
+<!-- XAI Decision Rationale -->
+<div class="mb-xl">
+<h3 class="text-headline-md text-slate-900 border-l-4 border-primary-container pl-md mb-md">02. XAI DECISION RATIONALE</h3>
+<p class="text-slate-600 text-body-sm mb-lg">Feature importance visualization for "Instance Migration Event #8821" – High Risk classification determined by security heuristics.</p>
+<div class="bg-slate-50 p-lg rounded-lg border border-slate-200">
+<div class="space-y-md">
+<div class="flex items-center gap-md">
+<span class="w-32 text-[10px] font-bold text-slate-500 font-label-caps">LATENCY_VAR</span>
+<div class="flex-1 h-6 bg-slate-200 rounded relative">
+<div class="absolute right-1/2 h-full bg-red-400 w-1/4 rounded-l"></div>
+<div class="absolute left-1/2 h-full w-[2px] bg-slate-900 z-10"></div>
+</div>
+<span class="w-12 text-right font-code-md text-[11px]">-0.142</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="w-32 text-[10px] font-bold text-slate-500 font-label-caps">TRAFFIC_DENSITY</span>
+<div class="flex-1 h-6 bg-slate-200 rounded relative">
+<div class="absolute left-1/2 h-full bg-cyan-500 w-2/3 rounded-r"></div>
+<div class="absolute left-1/2 h-full w-[2px] bg-slate-900 z-10"></div>
+</div>
+<span class="w-12 text-right font-code-md text-[11px]">+0.551</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="w-32 text-[10px] font-bold text-slate-500 font-label-caps">GEO_POL_RISK</span>
+<div class="flex-1 h-6 bg-slate-200 rounded relative">
+<div class="absolute left-1/2 h-full bg-cyan-500 w-1/3 rounded-r"></div>
+<div class="absolute left-1/2 h-full w-[2px] bg-slate-900 z-10"></div>
+</div>
+<span class="w-12 text-right font-code-md text-[11px]">+0.209</span>
+</div>
+</div>
+<div class="mt-md pt-md border-t border-slate-200 flex justify-between text-[10px] text-slate-400 font-label-caps">
+<span>← NEGATIVE IMPACT</span>
+<span>POSITIVE IMPACT →</span>
+</div>
+</div>
+</div>
+<!-- Audit Trail -->
+<div class="mb-xl">
+<h3 class="text-headline-md text-slate-900 border-l-4 border-primary-container pl-md mb-md">03. GOVERNANCE AUDIT TRAIL</h3>
+<table class="w-full text-left text-body-sm border-collapse">
+<thead>
+<tr class="bg-slate-100 text-slate-500 font-label-caps text-[10px]">
+<th class="p-sm">TIMESTAMP</th>
+<th class="p-sm">ACTION_ID</th>
+<th class="p-sm">RISK</th>
+<th class="p-sm">OUTCOME</th>
+</tr>
+</thead>
+<tbody class="text-slate-700 divide-y divide-slate-100">
+<tr>
+<td class="p-sm font-code-md">14:02:11</td>
+<td class="p-sm">AUTO_PATCH_SEC_V04</td>
+<td class="p-sm text-blue-600 font-bold">LOW</td>
+<td class="p-sm text-emerald-600">SUCCESS</td>
+</tr>
+<tr>
+<td class="p-sm font-code-md">13:45:00</td>
+<td class="p-sm">DYNAMIC_LOAD_SHIFT</td>
+<td class="p-sm text-blue-600 font-bold">LOW</td>
+<td class="p-sm text-emerald-600">SUCCESS</td>
+</tr>
+<tr>
+<td class="p-sm font-code-md">12:12:05</td>
+<td class="p-sm">DB_ENCRYPTION_ROT</td>
+<td class="p-sm text-amber-600 font-bold">MED</td>
+<td class="p-sm text-emerald-600">SUCCESS</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Signature Section -->
+<div class="mt-auto pt-xl border-t border-slate-200">
+<div class="grid grid-cols-2 gap-xl">
+<div class="space-y-md">
+<p class="text-[10px] font-bold text-slate-400 uppercase font-label-caps">Chain of Custody Signature</p>
+<div class="h-16 flex items-center">
+<img class="h-full opacity-80 mix-blend-multiply" data-alt="A clean, minimalist digital signature written in blue ink on a white background. The signature looks professional and elegant, with flowing lines. Next to it is a circular digital stamp with a holographic texture showing the text 'AIMO SECURED'." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTIkc1WQeIkYBNB5AfMVEwyKTwXJYPbwsWNTlc4ES0F_Xxc5uF60UJJVTh4BSHXNsuPZtM81qcRVXDi6IgfaHkVEXLJy4hfRtiYnFM4yDaNehw6gxEHxXrSkDS4QEtuyjkgn_dUKymTuAENLpdX1xKeOPNIWO-ztVL-8Yq6H0b030WQRSp2ruZY_hGzJIKTcvN5B1dbi-Ttl5mTktMDiJcZUeDbwdd1lRJrT_RACcTgnqus3ius9dNLqKvYXUIFgCRouSpBuhqNJUt"/>
+</div>
+<p class="text-[12px] font-bold text-slate-900">Chief Governance AI Unit</p>
+</div>
+<div class="space-y-md">
+<p class="text-[10px] font-bold text-slate-400 uppercase font-label-caps">Integrity Hash (SHA-256)</p>
+<div class="bg-slate-50 p-sm rounded font-code-md text-[10px] break-all border border-slate-200 text-slate-500">
+                                    f3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                                </div>
+<div class="flex items-center gap-xs text-[10px] text-emerald-600 font-bold">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                                    AES-256 ENCRYPTION VERIFIED
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Spacer -->
+<div class="h-20"></div>
+</div>
+</div>
+<!-- Right: Control Panel (Export Configuration) -->
+<aside class="w-80 bg-surface-container border-l border-white/5 p-lg flex flex-col gap-lg overflow-y-auto">
+<div class="space-y-sm">
+<h3 class="font-headline-sm text-primary">Export Configuration</h3>
+<p class="text-body-sm text-on-surface-variant">Customize report granularity and format for secure transmission.</p>
+</div>
+<!-- Format Selection -->
+<div class="space-y-md">
+<label class="font-label-caps text-on-surface-variant text-[11px]">Output Format</label>
+<div class="grid grid-cols-3 gap-xs">
+<button class="p-md rounded glass-panel flex flex-col items-center gap-xs border-primary bg-primary/10 text-primary">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+<span class="text-[10px] font-bold font-label-caps">PDF</span>
+</button>
+<button class="p-md rounded glass-panel flex flex-col items-center gap-xs hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">data_object</span>
+<span class="text-[10px] font-bold font-label-caps">JSON</span>
+</button>
+<button class="p-md rounded glass-panel flex flex-col items-center gap-xs hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">table_view</span>
+<span class="text-[10px] font-bold font-label-caps">CSV</span>
+</button>
+</div>
+</div>
+<!-- Detail Level -->
+<div class="space-y-md">
+<label class="font-label-caps text-on-surface-variant text-[11px]">Detail Complexity</label>
+<div class="space-y-sm">
+<button class="w-full flex items-center justify-between p-md rounded-lg glass-panel hover:bg-white/5 text-left group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">leaderboard</span>
+<div>
+<p class="text-[12px] font-bold">Executive Summary</p>
+<p class="text-[10px] text-on-surface-variant">Core scores &amp; status</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px]">radio_button_unchecked</span>
+</button>
+<button class="w-full flex items-center justify-between p-md rounded-lg glass-panel border-primary bg-primary/5 text-left group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">biotech</span>
+<div>
+<p class="text-[12px] font-bold text-primary">Technical Analysis</p>
+<p class="text-[10px] text-on-surface-variant">Includes XAI &amp; Audits</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-primary">radio_button_checked</span>
+</button>
+<button class="w-full flex items-center justify-between p-md rounded-lg glass-panel hover:bg-white/5 text-left group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">history_edu</span>
+<div>
+<p class="text-[12px] font-bold">Full Chain-of-Audit</p>
+<p class="text-[10px] text-on-surface-variant">Unabridged raw logs</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px]">radio_button_unchecked</span>
+</button>
+</div>
+</div>
+<!-- Date Range -->
+<div class="space-y-md">
+<label class="font-label-caps text-on-surface-variant text-[11px]">Audit Range</label>
+<select class="w-full bg-surface-container-high border border-white/10 rounded-lg p-md text-sm outline-none focus:ring-1 focus:ring-primary appearance-none cursor-pointer">
+<option>Last 24 Hours</option>
+<option selected="">Last 7 Days</option>
+<option>Last 30 Days</option>
+<option>Custom Range...</option>
+</select>
+</div>
+<!-- CTAs -->
+<div class="mt-auto space-y-md">
+<button class="w-full h-12 bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold rounded-lg flex items-center justify-center gap-md hover:brightness-110 transition-all shadow-lg shadow-primary/20 group">
+<span class="material-symbols-outlined group-hover:animate-bounce">download</span>
+                    DOWNLOAD REPORT
+                </button>
+<button class="w-full h-12 border border-primary/40 text-primary font-bold rounded-lg flex items-center justify-center gap-md hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined">send</span>
+                    SHARE SECURELY
+                </button>
+<p class="text-[10px] text-center text-on-surface-variant/60 font-code-md">Encrypted via AES-GCM (256-bit)</p>
+</div>
+</aside>
+</main>
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 pointer-events-none z-[-1] opacity-30">
+
+</div>
+<script>
+        // Micro-interaction for sidebar tabs
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(this.getAttribute('href') === '#') e.preventDefault();
+                document.querySelectorAll('nav a').forEach(l => {
+                    l.classList.remove('text-primary', 'border-r-2', 'border-primary', 'bg-primary/10');
+                    l.classList.add('text-on-surface-variant');
+                });
+                this.classList.add('text-primary', 'border-r-2', 'border-primary', 'bg-primary/10');
+                this.classList.remove('text-on-surface-variant');
+            });
+        });
+
+        // Simple button active state visual
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.98)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

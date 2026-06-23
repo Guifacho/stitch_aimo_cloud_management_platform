@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AIMO-Cloud | Autonomous Maintenance Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-card {
+            background: rgba(22, 27, 34, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+        .maintenance-pulse {
+            animation: pulse-cyan 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-cyan {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.1); }
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #00dce5, transparent);
+            position: absolute;
+            top: -2px;
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .status-glow-green { box-shadow: 0 0 15px rgba(0, 220, 229, 0.3); }
+        .grid-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#001a41",
+                        "tertiary-fixed-dim": "#00dce5",
+                        "tertiary-container": "#00a1a7",
+                        "on-background": "#e0e2ed",
+                        "inverse-surface": "#e0e2ed",
+                        "surface-tint": "#adc6ff",
+                        "secondary": "#e9b3ff",
+                        "on-primary": "#002e69",
+                        "on-secondary-container": "#e5a9ff",
+                        "secondary-fixed": "#f6d9ff",
+                        "surface-variant": "#31353d",
+                        "surface-container": "#1c2028",
+                        "on-primary-fixed-variant": "#004493",
+                        "surface-container-lowest": "#0b0e16",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#003739",
+                        "surface-bright": "#363942",
+                        "on-secondary-fixed": "#310048",
+                        "on-tertiary-container": "#002f32",
+                        "on-primary-container": "#00285c",
+                        "error": "#ffb4ab",
+                        "secondary-container": "#7d01b1",
+                        "surface-dim": "#10131b",
+                        "primary-fixed-dim": "#adc6ff",
+                        "outline": "#8b90a0",
+                        "secondary-fixed-dim": "#e9b3ff",
+                        "on-surface-variant": "#c1c6d7",
+                        "background": "#10131b",
+                        "surface-container-high": "#272a32",
+                        "on-surface": "#e0e2ed",
+                        "primary-container": "#4b8eff",
+                        "on-tertiary-fixed": "#002021",
+                        "tertiary-fixed": "#63f7ff",
+                        "on-secondary": "#510074",
+                        "primary": "#adc6ff",
+                        "on-tertiary-fixed-variant": "#004f53",
+                        "surface": "#10131b",
+                        "on-error": "#690005",
+                        "surface-container-low": "#181c23",
+                        "primary-fixed": "#d8e2ff",
+                        "inverse-on-surface": "#2d3039",
+                        "surface-container-highest": "#31353d",
+                        "on-secondary-fixed-variant": "#7200a3",
+                        "inverse-primary": "#005bc1",
+                        "error-container": "#93000a",
+                        "outline-variant": "#414755",
+                        "tertiary": "#00dce5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "body-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-tertiary selection:text-on-tertiary overflow-hidden">
+<!-- Global Background Shader -->
+<!-- Side Navigation Bar -->
+<nav class="fixed left-0 top-0 h-full z-50 flex flex-col bg-surface-container-low/80 backdrop-blur-xl h-screen w-20 hover:w-64 transition-all duration-300 border-r border-white/10 group shadow-xl">
+<div class="p-lg flex flex-col gap-xl h-full">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 flex-shrink-0 bg-primary/20 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">hub</span>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap overflow-hidden">
+<div class="font-display-lg text-headline-md font-bold text-primary tracking-tighter">AIMO-Cloud</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">Autonomous Core v2.4</div>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Nav Items -->
+<a class="flex items-center gap-lg p-md transition-all duration-200 ease-in-out text-on-surface-variant hover:bg-white/5 hover:text-primary rounded" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps uppercase transition-opacity">Monitoring</span>
+</a>
+<a class="flex items-center gap-lg p-md transition-all duration-200 ease-in-out text-on-surface-variant hover:bg-white/5 hover:text-primary rounded" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps uppercase transition-opacity">Risk Intel</span>
+</a>
+<a class="flex items-center gap-lg p-md transition-all duration-200 ease-in-out text-on-surface-variant hover:bg-white/5 hover:text-primary rounded" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps uppercase transition-opacity">Decision</span>
+</a>
+<a class="flex items-center gap-lg p-md transition-all duration-200 ease-in-out text-on-surface-variant hover:bg-white/5 hover:text-primary rounded" href="#">
+<span class="material-symbols-outlined">settings_input_component</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps uppercase transition-opacity">Migration</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-lg p-md transition-all duration-200 ease-in-out text-primary border-r-2 border-primary bg-primary/10 rounded" href="#">
+<span class="material-symbols-outlined">auto_fix_high</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps uppercase transition-opacity">Maintenance</span>
+</a>
+<a class="flex items-center gap-lg p-md transition-all duration-200 ease-in-out text-on-surface-variant hover:bg-white/5 hover:text-primary rounded" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps uppercase transition-opacity">Governance</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-sm">
+<a class="flex items-center gap-lg p-md transition-all duration-200 ease-in-out text-on-surface-variant hover:bg-white/5 hover:text-primary rounded" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps uppercase transition-opacity">Security</span>
+</a>
+<a class="flex items-center gap-lg p-md transition-all duration-200 ease-in-out text-on-surface-variant hover:bg-white/5 hover:text-primary rounded" href="#">
+<span class="material-symbols-outlined">help_center</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps uppercase transition-opacity">Support</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Shell -->
+<main class="ml-20 min-h-screen grid-bg">
+<!-- Top Nav -->
+<header class="w-full h-16 bg-surface-container-lowest/50 backdrop-blur-md border-b border-white/5 flex justify-between items-center px-lg sticky top-0 z-40">
+<div class="flex items-center gap-md">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">Autonomous Maintenance Engine</h1>
+<div class="h-4 w-px bg-white/10 mx-2"></div>
+<div class="flex items-center gap-xs px-md py-xs rounded-full bg-tertiary/10 border border-tertiary/30 shadow-[0_0_15px_rgba(0,220,229,0.2)]">
+<div class="w-2 h-2 rounded-full bg-tertiary maintenance-pulse"></div>
+<span class="font-label-caps text-[10px] text-tertiary font-bold">Self-Healing: ACTIVE</span>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-high border-none rounded py-1 pl-10 pr-4 text-xs font-label-caps focus:ring-1 focus:ring-primary w-64 placeholder:text-on-surface-variant/50" placeholder="QUERY MAINTENANCE LOGS..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-tertiary transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-tertiary transition-colors">cloud_done</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="Close-up professional portrait of a technical system administrator with digital holographic overlays reflected in spectacles, cinematic cool-toned lighting, ultra-detailed textures, set against a blurred high-tech server room background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYbuNhydFB8nM6CEaogP4yipF7ESDfcPgdjI0ByWcZp-ofrbc2B9qw9NC97t4c5aLLpOzaHEc4MyOOXjhkmIgM9H3NpW5_LZaQZUEqMsPDrB-cIemqG8FALbUEVORchwtHD1z7Rp5gMXbQ7KO85C17Ax9T-VSxt-Aa6asQo6SqBDf8F3JlljW_hYUurDLtEicZaVXHU7d66AUNTsdXfZS4013by5IveMwX97MhDlSBqEY5KlXJSQlfuq_YTZd_G9KAsDUR2-CZjFSm"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="p-lg space-y-lg max-w-[1600px] mx-auto">
+<!-- Global Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg">
+<div class="glass-card p-lg rounded-xl"><div class="flex justify-between items-start mb-md"><div class="flex flex-col"><span class="font-label-caps text-on-surface-variant text-xs">System Uptime</span><span class="text-[10px] text-tertiary font-label-caps">STABLE OPERATION</span></div><span class="material-symbols-outlined text-tertiary">timer</span></div><div class="font-display-lg text-display-lg text-white">99.99<span class="text-tertiary">99</span><span class="text-xs font-label-caps text-on-surface-variant ml-xs">%</span></div><div class="mt-md h-1.5 bg-white/5 rounded-full overflow-hidden flex gap-px"><div class="h-full bg-tertiary w-1/4"></div><div class="h-full bg-tertiary w-1/4"></div><div class="h-full bg-tertiary w-1/4"></div><div class="h-full bg-tertiary w-1/4"></div></div></div>
+<div class="glass-card p-lg rounded-xl"><div class="flex justify-between items-start mb-md"><span class="font-label-caps text-on-surface-variant text-xs">Global Health Score</span><span class="material-symbols-outlined text-primary">auto_graph</span></div><div class="flex items-end justify-between"><div class="font-display-lg text-display-lg text-white">98.4</div><div class="h-10 w-20 mb-1"><svg class="w-full h-full stroke-primary stroke-[2] fill-none" viewbox="0 0 100 30"><path d="M0,25 L20,20 L40,22 L60,15 L80,18 L100,10"></path></svg></div></div><div class="mt-md flex items-center gap-xs"><span class="material-symbols-outlined text-tertiary text-sm">trending_up</span><span class="text-xs text-tertiary font-label-caps">+1.2 pts from baseline</span></div></div>
+<div class="glass-card p-lg rounded-xl">
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-caps text-on-surface-variant text-xs">Active Remediation</span>
+<span class="material-symbols-outlined text-secondary">dynamic_form</span>
+</div>
+<div class="font-display-lg text-display-lg text-white">04</div>
+<div class="mt-md text-xs text-on-surface-variant font-label-caps italic">Autonomous agents operating</div>
+</div>
+<div class="glass-card p-lg rounded-xl">
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-caps text-on-surface-variant text-xs">Security Integrity</span>
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="font-display-lg text-display-lg text-white">SHIELDED</div>
+<div class="mt-md text-xs text-tertiary font-label-caps">L5 Protocols Enforced</div>
+</div>
+</div>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- KPI Vertical Column -->
+<div class="col-span-12 lg:col-span-3 space-y-lg">
+<div class="glass-card p-lg rounded-xl">
+<div class="scanline"></div>
+<h3 class="font-label-caps text-on-surface-variant text-xs mb-lg flex items-center gap-xs">
+<span class="material-symbols-outlined text-xs">query_stats</span>
+                            Predictive Maintenance KPIs
+                        </h3>
+<div class="space-y-lg">
+<div class="group cursor-default">
+<div class="text-[10px] font-label-caps text-on-surface-variant/60">MTTF (MEAN TIME TO FAILURE)</div>
+<div class="text-headline-lg font-bold text-white">12.4 <span class="text-sm font-normal text-on-surface-variant">mos</span></div>
+<div class="w-full h-1 bg-white/5 rounded-full mt-xs overflow-hidden">
+<div class="h-full bg-primary w-4/5 group-hover:w-full transition-all duration-1000"></div>
+</div>
+</div>
+<div class="group cursor-default">
+<div class="text-[10px] font-label-caps text-on-surface-variant/60">MTTR (MEAN TIME TO RECOVERY)</div>
+<div class="text-headline-lg font-bold text-tertiary">00:42 <span class="text-sm font-normal text-on-surface-variant">sec</span></div>
+<div class="w-full h-1 bg-white/5 rounded-full mt-xs overflow-hidden">
+<div class="h-full bg-tertiary w-1/4 group-hover:w-1/6 transition-all duration-1000"></div>
+</div>
+</div>
+<div class="group cursor-default">
+<div class="text-[10px] font-label-caps text-on-surface-variant/60">SLA COMPLIANCE</div>
+<div class="text-headline-lg font-bold text-white">99.999%</div>
+<div class="w-full h-1 bg-white/5 rounded-full mt-xs overflow-hidden">
+<div class="h-full bg-primary w-full transition-all duration-1000"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Auto-Remediation Workflow -->
+<div class="glass-card p-lg rounded-xl">
+<h3 class="font-label-caps text-on-surface-variant text-xs mb-lg flex items-center gap-xs">
+<span class="material-symbols-outlined text-xs">automation</span>
+                            Auto-Remediation Workflow
+                        </h3>
+<div class="space-y-md">
+<div class="flex items-start gap-md p-md bg-white/5 rounded border-l-2 border-tertiary">
+<div class="mt-1"><span class="material-symbols-outlined text-tertiary text-md maintenance-pulse">sync</span></div>
+<div>
+<div class="text-xs font-bold text-white">Node Alpha-7</div>
+<div class="text-[10px] font-label-caps text-on-surface-variant">Memory Leak Patching...</div>
+<div class="mt-sm w-32 h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-3/4"></div>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-white/5 rounded border-l-2 border-primary">
+<div class="mt-1"><span class="material-symbols-outlined text-primary text-md">open_in_full</span></div>
+<div>
+<div class="text-xs font-bold text-white">Cluster Beta</div>
+<div class="text-[10px] font-label-caps text-on-surface-variant">Automated Scaling</div>
+<div class="mt-sm w-32 h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-full"></div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-lg py-md border border-white/10 font-label-caps text-[10px] text-on-surface-variant hover:bg-white/5 hover:text-primary transition-all">VIEW PIPELINE ORCHESTRATOR</button>
+</div>
+</div>
+<!-- Center High-Density Health Grid -->
+<div class="col-span-12 lg:col-span-6 space-y-lg">
+<div class="glass-card p-lg rounded-xl h-full flex flex-col">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-label-caps text-on-surface-variant text-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-xs">grid_view</span>
+                                Microservices Health Matrix
+                            </h3>
+<div class="flex gap-md">
+<span class="text-[10px] font-label-caps text-tertiary">● OPTIMIZED</span>
+<span class="text-[10px] font-label-caps text-on-surface-variant">○ IDLE</span>
+</div>
+</div>
+<!-- Grid Matrix -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md flex-grow"><div class="p-sm rounded bg-tertiary/20 border border-tertiary/30 flex flex-col justify-between h-20"><span class="text-[8px] font-label-caps text-tertiary">AUTH-SRV</span><div class="text-md font-bold text-white">12ms</div><div class="w-full h-1 bg-tertiary/40 rounded-full"></div></div><div class="p-sm rounded bg-tertiary/20 border border-tertiary/30 flex flex-col justify-between h-20"><span class="text-[8px] font-label-caps text-tertiary">CORE-DB</span><div class="text-md font-bold text-white">0.02%</div><div class="w-full h-1 bg-tertiary/40 rounded-full"></div></div><div class="p-sm rounded bg-tertiary/20 border border-tertiary/30 flex flex-col justify-between h-20"><span class="text-[8px] font-label-caps text-tertiary">EDGE-API</span><div class="text-md font-bold text-white">4.2k</div><div class="w-full h-1 bg-tertiary/40 rounded-full"></div></div><div class="p-sm rounded bg-tertiary/20 border border-tertiary/30 flex flex-col justify-between h-20"><span class="text-[8px] font-label-caps text-tertiary">L1-CACHE</span><div class="text-md font-bold text-white">99.1%</div><div class="w-full h-1 bg-tertiary/40 rounded-full"></div></div><div class="p-sm rounded bg-surface-container-high border border-white/5 flex flex-col justify-between h-20"><span class="text-[8px] font-label-caps text-on-surface-variant">LOG-AGG</span><div class="text-md font-bold text-on-surface-variant/60">IDLE</div></div><div class="p-sm rounded bg-tertiary/10 border border-tertiary/20 flex flex-col justify-between h-20"><span class="text-[8px] font-label-caps text-tertiary">SEC-GATE</span><div class="text-md font-bold text-white">0.4ms</div><div class="w-full h-1 bg-tertiary/40 rounded-full"></div></div><div class="p-sm rounded bg-surface-container-high border border-white/5 flex flex-col justify-between h-20"><span class="text-[8px] font-label-caps text-on-surface-variant">MAIL-SRV</span><div class="text-md font-bold text-on-surface-variant/60">IDLE</div></div><div class="p-sm rounded bg-tertiary/20 border border-tertiary/30 flex flex-col justify-between h-20"><span class="text-[8px] font-label-caps text-tertiary">PAY-PROC</span><div class="text-md font-bold text-white">104ms</div><div class="w-full h-1 bg-tertiary/40 rounded-full"></div></div></div>
+<!-- Resource Insights Chart Placeholder -->
+<div class="mt-lg pt-lg border-t border-white/5">
+<h3 class="font-label-caps text-on-surface-variant text-xs mb-lg flex justify-between items-center">
+<span>Resource Optimization Insights</span>
+<span class="text-tertiary">+14% Efficiency Gains</span>
+</h3>
+<div class="grid grid-cols-2 gap-xl items-center">
+<div class="relative h-48 flex items-end gap-md">
+<!-- Bar Chart: Current vs Optimized -->
+<div class="flex-1 flex flex-col items-center gap-xs">
+<div class="w-full bg-white/5 rounded-t relative h-32">
+<div class="absolute bottom-0 w-full bg-primary/40 h-full"></div>
+</div>
+<span class="text-[8px] font-label-caps text-on-surface-variant">CURRENT CPU</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-xs">
+<div class="w-full bg-white/5 rounded-t relative h-32">
+<div class="absolute bottom-0 w-full bg-tertiary/60 h-3/4"></div>
+</div>
+<span class="text-[8px] font-label-caps text-on-surface-variant">OPTIMIZED CPU</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-xs">
+<div class="w-full bg-white/5 rounded-t relative h-32">
+<div class="absolute bottom-0 w-full bg-primary/40 h-full"></div>
+</div>
+<span class="text-[8px] font-label-caps text-on-surface-variant">CURRENT RAM</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-xs">
+<div class="w-full bg-white/5 rounded-t relative h-32">
+<div class="absolute bottom-0 w-full bg-tertiary/60 h-2/3"></div>
+</div>
+<span class="text-[8px] font-label-caps text-on-surface-variant">OPTIMIZED RAM</span>
+</div>
+</div>
+<div class="space-y-md">
+<div class="p-md rounded bg-white/5">
+<div class="text-[10px] font-label-caps text-on-surface-variant">MONTHLY PROJECTED SAVINGS</div>
+<div class="text-headline-md font-bold text-white">$42,108.00</div>
+</div>
+<div class="p-md rounded bg-white/5">
+<div class="text-[10px] font-label-caps text-on-surface-variant">WASTE REDUCTION</div>
+<div class="text-headline-md font-bold text-tertiary">31.4%</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Logs & Timeline Right Column -->
+<div class="col-span-12 lg:col-span-3 space-y-lg">
+<!-- Maintenance Timeline -->
+<div class="glass-card p-lg rounded-xl">
+<h3 class="font-label-caps text-on-surface-variant text-xs mb-lg flex items-center gap-xs">
+<span class="material-symbols-outlined text-xs">event_note</span>
+                            Maintenance Event Timeline
+                        </h3>
+<div class="relative pl-6 space-y-lg border-l border-white/10 ml-2">
+<div class="relative">
+<div class="absolute -left-8 top-1 w-4 h-4 rounded-full bg-tertiary border-4 border-background"></div>
+<div class="text-xs font-bold text-white">Security Patch v4.2.1</div>
+<div class="text-[10px] font-label-caps text-tertiary">SCHEDULED: 02:00 UTC</div>
+</div>
+<div class="relative">
+<div class="absolute -left-8 top-1 w-4 h-4 rounded-full bg-primary border-4 border-background"></div>
+<div class="text-xs font-bold text-white">Index Rebuild: User_DB</div>
+<div class="text-[10px] font-label-caps text-on-surface-variant">COMPLETED (14:32)</div>
+</div>
+<div class="relative">
+<div class="absolute -left-8 top-1 w-4 h-4 rounded-full bg-tertiary/30 border-4 border-background"></div>
+<div class="text-xs font-bold text-on-surface-variant">Predictive Restart: Layer-2</div>
+<div class="text-[10px] font-label-caps text-on-surface-variant">COMPLETED (12:01)</div>
+</div>
+</div>
+</div>
+<!-- Smart Remediation Logs -->
+<div class="glass-card p-lg rounded-xl flex-grow">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-label-caps text-on-surface-variant text-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-xs">terminal</span>
+                                AI Reasoning Logs
+                            </h3>
+<div class="flex items-center gap-xs">
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary maintenance-pulse"></div>
+<span class="text-[8px] font-label-caps text-tertiary">LIVE</span>
+</div>
+</div>
+<div class="space-y-md font-code-md text-[11px] h-[320px] overflow-y-auto pr-md custom-scrollbar"><div class="py-xs border-b border-white/5"><span class="text-on-surface-variant/60">[14:32:01]</span> <span class="text-secondary">[REMEDIATING]</span> <span class="text-on-surface-variant">Anomalous latency in Edge -&gt; </span><span class="text-tertiary">RESTART_SEQ_01</span></div><div class="py-xs border-b border-white/5"><span class="text-on-surface-variant/60">[14:28:44]</span> <span class="text-tertiary">[SUCCESS]</span> <span class="text-on-surface-variant">Cluster Beta: CPU allocation +400m</span></div><div class="py-xs border-b border-white/5"><span class="text-on-surface-variant/60">[14:22:15]</span> <span class="text-secondary">[REMEDIATING]</span> <span class="text-on-surface-variant">Node 12-X: Initiating DRAIN_AND_REPLACE</span></div><div class="py-xs border-b border-white/5"><span class="text-on-surface-variant/60">[14:15:30]</span> <span class="text-tertiary">[SUCCESS]</span> <span class="text-on-surface-variant">L1 Heap Expansion: +2GB</span></div><div class="py-xs border-b border-white/5 opacity-50"><span class="text-on-surface-variant/60">[14:02:00]</span> <span class="text-tertiary">[SUCCESS]</span> <span class="text-on-surface-variant">Integrity Scan: 0 vulnerabilities</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for Emergency Override (Contextual) -->
+<button class="fixed bottom-lg right-lg w-16 h-16 bg-primary rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(173,198,255,0.4)] hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-on-primary-fixed text-3xl">emergency_home</span>
+<div class="absolute right-20 bg-surface-container-high px-md py-sm rounded text-[10px] font-label-caps text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            MANUAL OVERRIDE (L5)
+        </div>
+</button>
+<script>
+        // Micro-interactions for the matrix items
+        document.querySelectorAll('.matrix-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = 'translateY(-4px)';
+                item.style.borderColor = 'rgba(0, 220, 229, 0.4)';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'translateY(0)';
+                item.style.borderColor = 'rgba(255, 255, 255, 0.05)';
+            });
+        });
+
+        // Simulating live log feed
+        const logContainer = document.querySelector('.custom-scrollbar');
+        setInterval(() => {
+            if(logContainer) {
+                const logs = [
+                    "[14:35:12] Scaling event: DB-READ-REPLICA-3 provisioned.",
+                    "[14:35:45] Latency heartbeat: Edge-Node-12 recovered.",
+                    "[14:36:01] Security: Rotating session encryption keys.",
+                    "[14:36:22] Maintenance: Log rotation completed on all clusters."
+                ];
+                const newLog = document.createElement('div');
+                newLog.className = "p-md rounded bg-black/20 text-on-surface-variant border border-white/5 animate-pulse";
+                const now = new Date();
+                const timeStr = `[${now.getHours()}:${now.getMinutes()}:${now.getSeconds()}]`;
+                newLog.innerHTML = `<span class="text-tertiary">${timeStr}</span> ${logs[Math.floor(Math.random() * logs.length)]}`;
+                logContainer.prepend(newLog);
+                if(logContainer.children.length > 10) logContainer.lastElementChild.remove();
+                setTimeout(() => newLog.classList.remove('animate-pulse'), 1000);
+            }
+        }, 8000);
+    </script>
+</body></html>

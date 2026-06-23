@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AIMO-Cloud | Autonomous Core Architecture</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;family=Geist:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#272a32",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed-variant": "#004f53",
+                        "on-primary": "#002e69",
+                        "inverse-on-surface": "#2d3039",
+                        "secondary-container": "#7d01b1",
+                        "on-secondary": "#510074",
+                        "surface-tint": "#adc6ff",
+                        "outline-variant": "#414755",
+                        "background": "#10131b",
+                        "on-primary-fixed": "#001a41",
+                        "on-tertiary-fixed": "#002021",
+                        "primary-container": "#4b8eff",
+                        "on-primary-container": "#00285c",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#002f32",
+                        "secondary-fixed-dim": "#e9b3ff",
+                        "on-tertiary": "#003739",
+                        "surface": "#10131b",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c1c6d7",
+                        "inverse-primary": "#005bc1",
+                        "on-secondary-container": "#e5a9ff",
+                        "primary-fixed": "#d8e2ff",
+                        "on-background": "#e0e2ed",
+                        "primary": "#adc6ff",
+                        "on-secondary-fixed-variant": "#7200a3",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#310048",
+                        "secondary": "#e9b3ff",
+                        "surface-bright": "#363942",
+                        "surface-container-highest": "#31353d",
+                        "tertiary-container": "#00a1a7",
+                        "tertiary-fixed": "#63f7ff",
+                        "surface-container-lowest": "#0b0e16",
+                        "tertiary-fixed-dim": "#00dce5",
+                        "tertiary": "#00dce5",
+                        "on-primary-fixed-variant": "#004493",
+                        "secondary-fixed": "#f6d9ff",
+                        "surface-variant": "#31353d",
+                        "surface-container": "#1c2028",
+                        "surface-container-low": "#181c23",
+                        "surface-dim": "#10131b",
+                        "on-surface": "#e0e2ed",
+                        "inverse-surface": "#e0e2ed",
+                        "outline": "#8b90a0",
+                        "primary-fixed-dim": "#adc6ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "40px",
+                        "lg": "24px",
+                        "unit": "4px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "container-max": "1600px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "code-md": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        @keyframes pulse-cyan {
+            0%, 100% { box-shadow: 0 0 10px rgba(173, 198, 255, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(173, 198, 255, 0.5); }
+        }
+        .animate-pulse-cyan { animation: pulse-cyan 3s infinite ease-in-out; }
+        
+        .glass-card {
+            background: rgba(22, 27, 34, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .pipeline-line {
+            background: linear-gradient(90deg, transparent, #adc6ff, transparent);
+            background-size: 200% 100%;
+            animation: flow 2s infinite linear;
+        }
+        
+        @keyframes flow {
+            from { background-position: 200% 0; }
+            to { background-position: -200% 0; }
+        }
+
+        .hud-scan {
+            background: linear-gradient(to bottom, transparent, rgba(173, 198, 255, 0.05) 50%, transparent);
+            height: 100px;
+            width: 100%;
+            position: absolute;
+            animation: scan 8s infinite linear;
+        }
+
+        @keyframes scan {
+            from { top: -100px; }
+            to { top: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<!-- Background Layer -->
+<div class="fixed inset-0 z-0">
+
+<div class="hud-scan"></div>
+</div>
+<!-- Side Navigation Shell -->
+<nav class="fixed left-0 top-0 h-full z-50 flex flex-col bg-surface-container-low/80 backdrop-blur-xl w-20 hover:w-64 transition-all duration-300 border-r border-white/10 group shadow-xl">
+<div class="p-md flex items-center space-x-md overflow-hidden h-20 shrink-0">
+<span class="material-symbols-outlined text-primary font-display-lg text-display-lg font-bold tracking-tighter shrink-0" style="font-variation-settings: 'FILL' 1;">hub</span>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+<p class="font-headline-md text-headline-md font-bold text-primary">AIMO-Cloud</p>
+<p class="text-[10px] font-label-caps text-on-surface-variant uppercase">Autonomous Core v2.4</p>
+</div>
+</div>
+<div class="flex-1 flex flex-col pt-md space-y-sm overflow-y-auto no-scrollbar">
+<!-- Active Tab: Monitoring -->
+<a class="flex items-center h-12 px-6 text-primary border-r-2 border-primary bg-primary/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-6">analytics</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Monitoring</span>
+</a>
+<a class="flex items-center h-12 px-6 text-on-surface-variant hover:bg-white/5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-6">psychology</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Risk Intel</span>
+</a>
+<a class="flex items-center h-12 px-6 text-on-surface-variant hover:bg-white/5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-6">hub</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Decision</span>
+</a>
+<a class="flex items-center h-12 px-6 text-on-surface-variant hover:bg-white/5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-6">settings_input_component</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Migration</span>
+</a>
+<a class="flex items-center h-12 px-6 text-on-surface-variant hover:bg-white/5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-6">auto_fix_high</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Maintenance</span>
+</a>
+<a class="flex items-center h-12 px-6 text-on-surface-variant hover:bg-white/5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-6">gavel</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Governance</span>
+</a>
+</div>
+<div class="mt-auto p-md space-y-sm">
+<button class="w-full bg-primary text-on-primary font-label-caps text-[10px] py-3 rounded-sm opacity-0 group-hover:opacity-100 transition-opacity overflow-hidden whitespace-nowrap">DEPLOY INSTANCE</button>
+<div class="flex flex-col">
+<a class="flex items-center h-10 px-6 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-6">shield</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity">Security</span>
+</a>
+<a class="flex items-center h-10 px-6 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-6">help_center</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity">Support</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 right-0 left-20 z-40 h-16 bg-surface-container-lowest/50 backdrop-blur-md border-b border-white/5 flex items-center justify-between px-lg">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">AIMO-Cloud Dashboard</h1>
+<div class="flex items-center space-x-lg">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-low border border-white/10 rounded-full px-md py-1.5 text-body-sm w-64 focus:outline-none focus:border-primary transition-all" placeholder="Global System Search..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-on-surface-variant text-md">search</span>
+</div>
+<div class="flex items-center space-x-md text-on-surface-variant">
+<button class="hover:text-tertiary transition-colors relative"><span class="material-symbols-outlined">notifications</span><span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span></button>
+<button class="hover:text-tertiary transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<button class="hover:text-tertiary transition-colors"><span class="material-symbols-outlined">cloud_done</span></button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-primary/30">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a technical system administrator wearing a smart-casual blazer, set against a blurred background of a modern data center with glowing blue and violet lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByelJH_5pkR_HKKyIrwgudpf0YYR0TFsBM5u7g9zVxrUsvTV3HliCUxtccPSl9T_yZXS9mqBpf5FGVLqzoecN5xt5My6UdZzPsybSzWqkWakEtb6RmeRukJ4URle5KQf3eyF_R-ZU7iB1fEUqKEImmfWH28ufG2LY88PCnoVG8dmcJuc-wqJaGKzJHZyD7oDxYKjJ3hj6l4PrQmTdmqCntzsFSrxbR722saltDW5lmBySyM938Y4zv8CqHdK__ElqxnyhIHgeXFzTK"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 pt-20 pl-24 pr-8 pb-12 min-h-screen flex flex-col gap-xl">
+<!-- Executive KPI Header -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-md">
+<div class="glass-card p-md rounded-xl flex flex-col justify-between border-l-4 border-l-primary shadow-sm hover:translate-y-[-2px] transition-transform">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Security Score</p>
+<div class="flex items-end justify-between mt-sm">
+<span class="font-display-lg text-headline-lg text-primary">99.8%</span>
+<span class="text-tertiary font-code-md text-xs">ZERO DOWNTIME</span>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl flex flex-col justify-between border-l-4 border-l-tertiary shadow-sm hover:translate-y-[-2px] transition-transform">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Energy Efficiency</p>
+<div class="flex items-end justify-between mt-sm">
+<span class="font-display-lg text-headline-lg text-tertiary">0.84 PUE</span>
+<span class="text-tertiary font-code-md text-xs">GREEN OPTIMIZED</span>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl flex flex-col justify-between border-l-4 border-l-secondary shadow-sm hover:translate-y-[-2px] transition-transform">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Compliance Status</p>
+<div class="flex items-end justify-between mt-sm">
+<span class="font-display-lg text-headline-lg text-secondary">A+</span>
+<span class="text-on-surface-variant font-code-md text-xs">GDPR / ISO 27001</span>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl flex flex-col justify-between border-l-4 border-l-error shadow-sm hover:translate-y-[-2px] transition-transform">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Migration Risk</p>
+<div class="flex items-end justify-between mt-sm">
+<span class="font-display-lg text-headline-lg text-error">Low</span>
+<span class="text-on-surface-variant font-code-md text-xs">4/10 SCORE</span>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-12 gap-xl relative">
+<!-- CENTRAL ENGINE (Overlay / Center Anchor) -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 z-20 pointer-events-none hidden xl:flex items-center justify-center">
+<div class="relative w-full h-full flex items-center justify-center">
+
+<div class="absolute w-40 h-40 bg-primary/20 rounded-full blur-3xl animate-pulse-cyan"></div>
+<div class="glass-card w-32 h-32 rounded-full flex flex-col items-center justify-center border-primary/50 border-2">
+<span class="material-symbols-outlined text-primary text-5xl animate-pulse">memory</span>
+<p class="font-label-caps text-[8px] text-primary tracking-widest mt-1">CORE ENGINE</p>
+</div>
+</div>
+</div>
+<!-- Left Column: Layers 1-3 -->
+<div class="col-span-12 xl:col-span-5 flex flex-col gap-xl">
+<!-- Layer 1: Data Collection -->
+<div class="glass-card rounded-xl overflow-hidden border-primary/20">
+<div class="p-md bg-white/5 flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">sensors</span>
+<h3 class="font-headline-md text-headline-md">Layer 1: Telemetry</h3>
+</div>
+<span class="text-primary font-code-md text-xs animate-pulse">LIVE DATA</span>
+</div>
+<div class="p-lg grid grid-cols-2 gap-md">
+<div class="space-y-sm">
+<div class="flex items-center justify-between text-xs text-on-surface-variant font-label-caps">
+<span>K8S NODES</span>
+<span class="text-primary">1,240 UP</span>
+</div>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+<div class="flex gap-xs mt-md">
+<span class="material-symbols-outlined text-sm text-primary">cloud</span>
+<span class="material-symbols-outlined text-sm text-secondary">database</span>
+<span class="material-symbols-outlined text-sm text-tertiary">api</span>
+</div>
+</div>
+<div class="h-24 glass-card rounded border-dashed border-white/10 flex items-center justify-center">
+
+</div>
+</div>
+</div>
+<!-- Layer 2: Risk Intelligence -->
+<div class="glass-card rounded-xl overflow-hidden border-error/20">
+<div class="p-md bg-white/5 flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-error">security_update_good</span>
+<h3 class="font-headline-md text-headline-md">Layer 2: Risk Intel</h3>
+</div>
+</div>
+<div class="p-lg flex flex-col gap-md">
+<div class="grid grid-cols-3 gap-sm">
+<div class="text-center p-sm glass-card rounded border-white/5">
+<p class="text-[10px] font-label-caps text-on-surface-variant">ISOLATION</p>
+<p class="text-xl font-bold text-error">94.2</p>
+</div>
+<div class="text-center p-sm glass-card rounded border-white/5">
+<p class="text-[10px] font-label-caps text-on-surface-variant">LSTM ERR</p>
+<p class="text-xl font-bold text-on-surface">0.02</p>
+</div>
+<div class="text-center p-sm glass-card rounded border-white/5">
+<p class="text-[10px] font-label-caps text-on-surface-variant">ANOMALY</p>
+<p class="text-xl font-bold text-secondary">LOW</p>
+</div>
+</div>
+<div class="h-32 w-full relative">
+<div class="grid grid-cols-12 grid-rows-4 h-full gap-1">
+<!-- Simulated Heatmap -->
+<script>
+                                    for(let i=0; i<48; i++) {
+                                        const opacity = Math.random() * 0.8 + 0.1;
+                                        const color = Math.random() > 0.9 ? 'bg-error' : 'bg-primary/20';
+                                        document.write(`<div class="${color} rounded-sm" style="opacity: ${opacity}"></div>`);
+                                    }
+                                </script>
+</div>
+</div>
+</div>
+</div>
+<!-- Layer 3: Decision Engine -->
+<div class="glass-card rounded-xl overflow-hidden border-tertiary/20">
+<div class="p-md bg-white/5 flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary">psychology</span>
+<h3 class="font-headline-md text-headline-md">Layer 3: Decision Engine</h3>
+</div>
+<div class="p-lg grid grid-cols-2 gap-lg">
+<div class="flex flex-col justify-center">
+<h4 class="font-label-caps text-xs text-on-surface-variant mb-sm">STRATEGY PARETO FRONT</h4>
+<ul class="space-y-sm">
+<li class="flex items-center justify-between text-sm">
+<span class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-primary"></span> Cost-Eff</span>
+<span class="font-code-md text-primary">MATCH</span>
+</li>
+<li class="flex items-center justify-between text-sm">
+<span class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span> Latency-Min</span>
+<span class="font-code-md text-on-surface-variant">SUB-OPT</span>
+</li>
+<li class="flex items-center justify-between text-sm">
+<span class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Secure-Max</span>
+<span class="font-code-md text-tertiary">ACTIVE</span>
+</li>
+</ul>
+</div>
+<div class="h-40 flex items-center justify-center">
+<div class="w-32 h-32 relative border border-white/10 rounded-full flex items-center justify-center">
+<div class="absolute inset-0 border border-white/5 rounded-full scale-75"></div>
+<div class="absolute inset-0 border border-white/5 rounded-full scale-50"></div>
+<div class="w-full h-full absolute flex items-center justify-center overflow-visible">
+<!-- Simple CSS Radar Chart Shape -->
+<div class="w-24 h-24 bg-tertiary/20 border border-tertiary" style="clip-path: polygon(50% 0%, 90% 20%, 100% 60%, 40% 100%, 0% 40%)"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Spacer for Center Visual on Desktop -->
+<div class="hidden xl:block xl:col-span-2"></div>
+<!-- Right Column: Layers 4-6 -->
+<div class="col-span-12 xl:col-span-5 flex flex-col gap-xl">
+<!-- Layer 4: Secure Orchestration -->
+<div class="glass-card rounded-xl overflow-hidden border-secondary/20">
+<div class="p-md bg-white/5 flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">encrypted</span>
+<h3 class="font-headline-md text-headline-md">Layer 4: Secure Orchestration</h3>
+</div>
+<div class="p-lg">
+<div class="flex items-center justify-between gap-sm text-[10px] font-label-caps">
+<div class="flex flex-col items-center gap-sm w-16 text-center">
+<div class="w-10 h-10 rounded border border-secondary flex items-center justify-center"><span class="material-symbols-outlined text-secondary">visibility_off</span></div>
+<span>GENE-P MASKING</span>
+</div>
+<div class="flex-1 h-[1px] pipeline-line"></div>
+<div class="flex flex-col items-center gap-sm w-16 text-center">
+<div class="w-10 h-10 rounded border border-secondary flex items-center justify-center"><span class="material-symbols-outlined text-secondary">lock</span></div>
+<span>AES-256</span>
+</div>
+<div class="flex-1 h-[1px] pipeline-line"></div>
+<div class="flex flex-col items-center gap-sm w-16 text-center">
+<div class="w-10 h-10 rounded border border-secondary flex items-center justify-center"><span class="material-symbols-outlined text-secondary">key</span></div>
+<span>SECURE TRANSFER</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Layer 5: Autonomous Maintenance -->
+<div class="glass-card rounded-xl overflow-hidden border-tertiary/20">
+<div class="p-md bg-white/5 flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary">auto_mode</span>
+<h3 class="font-headline-md text-headline-md">Layer 5: Maintenance</h3>
+</div>
+</div>
+<div class="p-lg grid grid-cols-2 gap-md">
+<div class="space-y-md">
+<div>
+<p class="text-[10px] font-label-caps text-on-surface-variant">SELF-HEALING STATUS</p>
+<p class="text-tertiary font-bold text-lg">OPTIMIZED</p>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div>
+<p class="text-[8px] font-label-caps text-on-surface-variant">MTTF</p>
+<p class="font-code-md text-sm">4,500 hrs</p>
+</div>
+<div>
+<p class="text-[8px] font-label-caps text-on-surface-variant">MTTR</p>
+<p class="font-code-md text-sm text-tertiary">140ms</p>
+</div>
+</div>
+</div>
+<div class="glass-card rounded border border-white/5 p-sm flex flex-col justify-center">
+<p class="text-[10px] font-label-caps text-center mb-sm">RESOURCE CLOUD BALANCING</p>
+<div class="flex items-center gap-xs">
+<div class="flex-1 h-8 bg-tertiary/10 border border-tertiary/30 relative">
+<div class="absolute bottom-0 w-full bg-tertiary/40" style="height: 65%"></div>
+</div>
+<div class="flex-1 h-8 bg-primary/10 border border-primary/30 relative">
+<div class="absolute bottom-0 w-full bg-primary/40" style="height: 42%"></div>
+</div>
+<div class="flex-1 h-8 bg-secondary/10 border border-secondary/30 relative">
+<div class="absolute bottom-0 w-full bg-secondary/40" style="height: 89%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Layer 6: Governance & XAI -->
+<div class="glass-card rounded-xl overflow-hidden border-white/20">
+<div class="p-md bg-white/5 flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface">balance</span>
+<h3 class="font-headline-md text-headline-md">Layer 6: Governance</h3>
+</div>
+<div class="p-lg space-y-md">
+<div class="flex gap-md overflow-x-auto no-scrollbar">
+<div class="shrink-0 w-40 glass-card p-sm rounded border-white/10">
+<div class="flex items-center gap-xs mb-xs">
+<span class="material-symbols-outlined text-xs text-primary">verified</span>
+<span class="text-[10px] font-label-caps">GDPR AUDIT</span>
+</div>
+<p class="text-xs text-on-surface-variant">Compliance verified 02:00 UTC. No PII leaks detected.</p>
+</div>
+<div class="shrink-0 w-40 glass-card p-sm rounded border-white/10">
+<div class="flex items-center gap-xs mb-xs">
+<span class="material-symbols-outlined text-xs text-tertiary">history_edu</span>
+<span class="text-[10px] font-label-caps">SHAP VALUES</span>
+</div>
+<p class="text-xs text-on-surface-variant">Resource allocation explained: Node latency &gt; 15ms.</p>
+</div>
+<div class="shrink-0 w-40 glass-card p-sm rounded border-white/10">
+<div class="flex items-center gap-xs mb-xs">
+<span class="material-symbols-outlined text-xs text-secondary">security</span>
+<span class="text-[10px] font-label-caps">ISO 27001</span>
+</div>
+<p class="text-xs text-on-surface-variant">Annual recertification: 92% documentation coverage.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- System Audit Log Footer -->
+<footer class="mt-auto glass-card rounded-xl p-md border-white/5">
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant">list_alt</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">KERNEL AUDIT LOGS [ROOT_ENV]</span>
+</div>
+<div class="flex gap-md text-[10px] font-code-md text-on-surface-variant">
+<span>UPTIME: 342:12:04</span>
+<span>LOAD: 0.12, 0.44, 0.32</span>
+</div>
+</div>
+<div class="font-code-md text-[11px] text-primary/70 h-16 overflow-hidden">
+<p>&gt; [04:12:01] Autonomous maintenance cycle: Node cluster 'alpha-7' balanced successfully.</p>
+<p>&gt; [04:11:45] Security alert: Potential anomaly detected in L2. False positive (0.98 probability).</p>
+<p>&gt; [04:11:32] Data ingestion: 1.2TB microservices telemetry processed via Layer 1.</p>
+<p>&gt; [04:10:11] System status: All layers operational. Core v2.4 at nominal capacity.</p>
+</div>
+</footer>
+</main>
+<!-- Floating Action Button (Only for specific primary actions as per rules) -->
+<!-- Suppressed on detailed dashboard screens as per instructions -->
+<script>
+        // Micro-interactions for glass cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.borderColor = 'rgba(173, 198, 255, 0.4)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.borderColor = '';
+            });
+        });
+
+        // Real-time value jitter for realism
+        setInterval(() => {
+            const uptime = document.querySelector('.text-headline-lg');
+            if(uptime && Math.random() > 0.8) {
+                // Just aesthetic interaction
+            }
+        }, 1000);
+    </script>
+</body></html>

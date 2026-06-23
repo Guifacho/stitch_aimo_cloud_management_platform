@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AIMO-Cloud | Secure Migration Orchestrator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "outline-variant": "#414755",
+                        "on-primary-fixed-variant": "#004493",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#002f32",
+                        "secondary-fixed-dim": "#e9b3ff",
+                        "secondary": "#e9b3ff",
+                        "on-primary": "#002e69",
+                        "on-primary-container": "#00285c",
+                        "surface-tint": "#adc6ff",
+                        "surface-container-high": "#272a32",
+                        "inverse-primary": "#005bc1",
+                        "secondary-container": "#7d01b1",
+                        "on-secondary-fixed-variant": "#7200a3",
+                        "primary-fixed": "#d8e2ff",
+                        "on-tertiary": "#003739",
+                        "surface-variant": "#31353d",
+                        "surface": "#10131b",
+                        "tertiary-fixed-dim": "#00dce5",
+                        "outline": "#8b90a0",
+                        "tertiary": "#00dce5",
+                        "on-error-container": "#ffdad6",
+                        "primary-container": "#4b8eff",
+                        "on-surface-variant": "#c1c6d7",
+                        "on-secondary-fixed": "#310048",
+                        "surface-container": "#1c2028",
+                        "on-secondary": "#510074",
+                        "surface-dim": "#10131b",
+                        "on-tertiary-fixed-variant": "#004f53",
+                        "on-background": "#e0e2ed",
+                        "surface-container-lowest": "#0b0e16",
+                        "surface-container-highest": "#31353d",
+                        "on-primary-fixed": "#001a41",
+                        "on-secondary-container": "#e5a9ff",
+                        "primary": "#adc6ff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-container-low": "#181c23",
+                        "surface-bright": "#363942",
+                        "secondary-fixed": "#f6d9ff",
+                        "tertiary-container": "#00a1a7",
+                        "on-tertiary-fixed": "#002021",
+                        "inverse-on-surface": "#2d3039",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#e0e2ed",
+                        "on-surface": "#e0e2ed",
+                        "background": "#10131b",
+                        "tertiary-fixed": "#63f7ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "40px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "container-max": "1600px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Geist"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "code-md": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #10131b;
+            color: #e0e2ed;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(22, 27, 34, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-cyan { box-shadow: 0 0 20px rgba(0, 220, 229, 0.2); }
+        .glow-violet { box-shadow: 0 0 20px rgba(173, 198, 255, 0.2); }
+        
+        .stream-line {
+            background: linear-gradient(90deg, transparent, #00dce5, transparent);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .pulse-dot {
+            animation: pulse-dot 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        .progress-segment {
+            background: repeating-linear-gradient(90deg, #00dce5, #00dce5 4px, transparent 4px, transparent 8px);
+        }
+        .amber-pulse {
+            animation: amber-glow 2s infinite ease-in-out;
+        }
+        @keyframes amber-glow {
+            0%, 100% { background-color: rgba(255, 191, 0, 0.1); }
+            50% { background-color: rgba(255, 191, 0, 0.3); }
+        }
+        .loading-bar {
+            background: linear-gradient(90deg, transparent, #ffbf00, transparent);
+            background-size: 200% 100%;
+            animation: flow 1.5s linear infinite;
+        }
+        .transition-chevron {
+            animation: chevron-slide 1s infinite linear;
+        }
+        @keyframes chevron-slide {
+            0% { transform: translateY(-5px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(5px); opacity: 0; }
+        }
+        .gauge-jitter {
+            animation: jitter 0.5s infinite alternate;
+        }
+        @keyframes jitter {
+            0% { stroke-dashoffset: 105.5; }
+            100% { stroke-dashoffset: 95.5; }
+        }
+    </style>
+</head>
+<body class="font-body-md antialiased">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full z-50 flex flex-col bg-surface-container-low/80 backdrop-blur-xl h-screen w-20 hover:w-64 transition-all duration-300 border-r border-white/10 shadow-xl group">
+<div class="p-md flex items-center gap-md overflow-hidden">
+<div class="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary font-display-lg text-display-lg font-bold tracking-tighter" data-icon="hub">hub</span>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+<h2 class="font-headline-md text-headline-md leading-none text-primary">14.1 ms</h2>
+<p class="font-label-caps text-[10px] text-on-surface-variant">Autonomous Core v2.4</p>
+</div>
+</div>
+<nav class="flex-1 mt-xl space-y-sm px-sm">
+<!-- Navigation Items -->
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps whitespace-nowrap">Monitoring</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps whitespace-nowrap">Risk Intel</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps whitespace-nowrap">Decision</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-primary border-r-2 border-primary bg-primary/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps whitespace-nowrap">Migration</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="auto_fix_high">auto_fix_high</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps whitespace-nowrap">Maintenance</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps whitespace-nowrap">Governance</span>
+</a>
+</nav>
+<div class="mt-auto mb-xl px-sm space-y-sm">
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+<span class="opacity-0 group-hover:opacity-100 font-label-caps whitespace-nowrap">Security</span>
+</a>
+<div class="px-md py-xl opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-full bg-primary text-on-primary font-label-caps py-sm rounded-lg hover:brightness-110 active:scale-95 transition-all">
+                    Deploy Instance
+                </button>
+</div>
+</div>
+</aside>
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 right-0 left-20 z-40 flex justify-between items-center px-lg h-16 bg-surface-container-lowest/50 backdrop-blur-md border-b border-white/5">
+<div class="flex items-center gap-md">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">AIMO-Cloud Dashboard</h1>
+<span class="px-sm py-1 bg-tertiary/10 text-tertiary border border-tertiary/30 font-label-caps text-[10px]">LAYER 4: ACTIVE</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative flex items-center bg-surface-container-low px-md py-sm rounded-full border border-white/10 w-64">
+<span class="material-symbols-outlined text-outline text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder:text-outline/50 ml-sm" placeholder="Search infrastructure..." type="text"/>
+</div>
+<div class="flex items-center gap-md border-l border-white/10 pl-lg">
+<button class="text-on-surface-variant hover:text-tertiary transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="text-on-surface-variant hover:text-tertiary transition-colors"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+<button class="text-tertiary"><span class="material-symbols-outlined" data-icon="cloud_done">cloud_done</span></button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-white/20 overflow-hidden ml-sm">
+<img alt="Technical infrastructure administrator portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANHZmT6wTgOsQ02rOEPKoEBWEn_nsRQ32ocfAEtjLH1BrVFic9ZGBOzxjSseIIszVGJsipz_oakQ-uInW9QtcLgm20M1rpvLUPgd5IQRi39xOASEMfcSFRYshV5Q19Tb2Kq43vnjlK1Bt6C1Hp1khopup7y0y171I6kjOmgbLHO8DyJ3ZCX-U6lg2bnTXXWkaegGn1lEzf28f_uPfVmrCo_gPXwq-yOnbdpEBeLXQr-NnNeXGh_EAqgAfMbB-S75juEG4j1-KbV9_C"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-20 pt-16 min-h-screen p-lg bg-background">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-lg">
+<div>
+<p class="font-label-caps text-secondary mb-xs">MIGRATION ORCHESTRATOR</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Secure Migration Orchestrator</h2>
+</div>
+<div class="flex gap-md">
+<div class="flex items-center gap-sm bg-tertiary/10 px-md py-sm border border-tertiary/30 rounded-lg">
+<div class="w-2 h-2 bg-tertiary rounded-full pulse-dot"></div>
+<span class="font-label-caps text-tertiary">ZERO DOWNTIME ACTIVE</span>
+</div>
+<div class="flex items-center gap-sm bg-primary/10 px-md py-sm border border-primary/30 rounded-lg">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="lock">lock</span>
+<span class="font-label-caps text-primary">ENCRYPTION: AES-256</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-lg">
+<!-- Secure Pipeline Workflow (Horizontal) -->
+<div class="col-span-12 glass-panel p-lg rounded-xl overflow-hidden relative">
+<div class="absolute inset-0 opacity-10 pointer-events-none"></div>
+<h3 class="font-label-caps text-on-surface-variant mb-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-sm" data-icon="route">route</span>
+                    SECURE PIPELINE WORKFLOW (GENE-P)
+                </h3>
+<div class="grid grid-cols-4 gap-xl relative">
+<!-- Flow Connectors -->
+<div class="absolute top-1/2 left-[12%] right-[12%] h-[2px] bg-white/5 -translate-y-1/2 z-0">
+<div class="stream-line w-full h-full opacity-50"></div>
+</div>
+<!-- Stage 1 -->
+<div class="relative z-10 space-y-md">
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 bg-surface-container-high border border-white/20 rounded-full flex items-center justify-center mb-sm group hover:border-tertiary transition-colors">
+<span class="material-symbols-outlined text-on-surface group-hover:text-tertiary" data-icon="privacy_tip">privacy_tip</span>
+</div>
+<span class="font-label-caps text-[10px] text-tertiary">STAGE 01</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">Data Masking</h4>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-lg border border-white/5">
+<div class="flex justify-between font-label-caps text-[10px] text-on-surface-variant mb-xs">
+<span class="">THROUGHPUT</span>
+<span class="">850 MB/s</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary progress-segment w-[85%]"></div>
+</div>
+<p class="font-code-md text-[10px] text-tertiary/70 mt-sm">Entropy: 7.942 bits</p>
+</div>
+</div>
+<!-- Stage 2 -->
+<div class="relative z-10 space-y-md">
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 bg-surface-container-high border border-white/20 rounded-full flex items-center justify-center mb-sm group hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-on-surface group-hover:text-primary" data-icon="enhanced_encryption">enhanced_encryption</span>
+</div>
+<span class="font-label-caps text-[10px] text-primary">STAGE 02</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">AES Encryption</h4>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-lg border border-white/5">
+<div class="flex justify-between font-label-caps text-[10px] text-on-surface-variant mb-xs">
+<span class="">KEY STATUS</span>
+<span class="">ROTATED</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary progress-segment w-[100%]"></div>
+</div>
+<p class="font-code-md text-[10px] text-primary/70 mt-sm">Cycle: 4h remaining</p>
+</div>
+</div>
+<!-- Stage 3 -->
+<div class="relative z-10 space-y-md">
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 bg-surface-container-high border border-white/20 rounded-full flex items-center justify-center mb-sm group hover:border-secondary transition-colors">
+<span class="material-symbols-outlined text-on-surface group-hover:text-secondary" data-icon="cell_tower">cell_tower</span>
+</div>
+<span class="font-label-caps text-[10px] text-secondary">STAGE 03</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">TLS 1.3 Transfer</h4>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-lg border border-white/5">
+<div class="flex justify-between font-label-caps text-[10px] text-on-surface-variant mb-xs">
+<span class="">LATENCY</span>
+<span class="">12ms</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-secondary progress-segment w-[92%]"></div>
+</div>
+<p class="font-code-md text-[10px] text-secondary/70 mt-sm">Packet Loss: 0.001%</p>
+</div>
+</div>
+<!-- Stage 4 -->
+<div class="relative z-10 space-y-md">
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 bg-surface-container-high border border-white/20 rounded-full flex items-center justify-center mb-sm group hover:border-on-surface transition-colors">
+<span class="material-symbols-outlined text-on-surface group-hover:text-white" data-icon="history_edu">history_edu</span>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant">STAGE 04</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">Final Delivery</h4>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-lg border border-white/5">
+<div class="flex justify-between font-label-caps text-[10px] text-on-surface-variant mb-xs">
+<span class="">INTEGRITY</span>
+<span class="">VERIFIED</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-white/40 progress-segment w-[100%]"></div>
+</div>
+<p class="font-code-md text-[10px] text-white/50 mt-sm">SHA-256 Match: OK</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Migration Map & Performance -->
+<div class="col-span-8 space-y-lg">
+<div class="glass-panel rounded-xl h-96 relative overflow-hidden group">
+<div class="absolute inset-0 bg-surface/50"></div>
+<!-- Map Overlays -->
+<div class="absolute top-md left-md p-md bg-surface-container-lowest/80 border border-white/10 rounded-lg backdrop-blur-md">
+<h4 class="font-label-caps text-[10px] text-tertiary mb-xs">SOURCE ENDPOINT</h4>
+<p class="font-code-md text-body-sm">DC-GLOBAL-PROD-01</p>
+<p class="font-code-md text-[10px] text-on-surface-variant">10.128.0.42 [On-Prem]</p>
+</div>
+<div class="absolute bottom-md right-md p-md bg-surface-container-lowest/80 border border-white/10 rounded-lg backdrop-blur-md text-right">
+<h4 class="font-label-caps text-[10px] text-primary mb-xs">TARGET ENDPOINT</h4>
+<p class="font-code-md text-body-sm">AIMO-CLOUD-EU-WEST</p>
+<p class="font-code-md text-[10px] text-on-surface-variant">172.16.2.1 [Cloud Native]</p>
+</div>
+<!-- Live Stats Bubble -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-sm">
+<div class="w-24 h-24 rounded-full border-4 border-tertiary/20 flex items-center justify-center relative">
+<div class="absolute inset-0 border-4 border-tertiary border-t-transparent rounded-full animate-spin"></div>
+<span class="font-headline-md text-on-surface">64%</span>
+</div>
+<span class="font-label-caps text-xs text-on-surface bg-surface-container/80 px-md py-1 rounded-full border border-white/10 backdrop-blur-sm">MOVING: DB_CLUSTER_ALPHA</span>
+</div>
+</div>
+<!-- KPIs -->
+<div class="grid grid-cols-3 gap-lg">
+<div class="glass-panel p-md rounded-xl">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary" data-icon="timer">timer</span>
+<span class="font-label-caps text-[10px] text-outline">LATENCY (P99)</span>
+</div>
+<div class="text-headline-md text-primary font-bold">14.2 ms</div>
+<div class="mt-sm h-12 w-full bg-white/5 relative rounded overflow-hidden">
+<div class="absolute bottom-0 left-0 w-full h-full flex items-end">
+<div class="w-[10%] h-[40%] bg-primary/40 mr-1"></div>
+<div class="w-[10%] h-[60%] bg-primary/40 mr-1"></div>
+<div class="w-[10%] h-[30%] bg-primary/40 mr-1"></div>
+<div class="w-[10%] h-[80%] bg-primary/40 mr-1"></div>
+<div class="w-[10%] h-[50%] bg-primary/40 mr-1"></div>
+<div class="w-[10%] h-[70%] bg-primary/40 mr-1"></div>
+<div class="w-[10%] h-[90%] bg-primary/40 mr-1"></div>
+<div class="w-[10%] h-[45%] bg-primary/40 mr-1"></div>
+<div class="w-[10%] h-[55%] bg-primary/40 mr-1"></div>
+<div class="w-[10%] h-[65%] bg-primary/40"></div>
+</div>
+</div>
+</div>
+<div class="glass-panel p-md rounded-xl">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-tertiary" data-icon="verified_user">verified_user</span>
+<span class="font-label-caps text-[10px] text-outline">INTEGRITY SCORE</span>
+</div>
+<div class="text-headline-md text-tertiary font-bold">99.998%</div>
+<div class="mt-sm flex justify-between text-[10px] font-code-md text-on-surface-variant">
+<span class="">CHECKSUMS: OK</span>
+<span class="">BITS: 1.2 PB</span>
+</div>
+</div>
+<div class="glass-panel p-md rounded-xl border-l-4 border-secondary">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-secondary" data-icon="hourglass_empty">hourglass_empty</span>
+<span class="font-label-caps text-[10px] text-outline">EST. REMAINING</span>
+</div>
+<div class="text-headline-md text-secondary font-bold">01h 14m</div>
+<div class="mt-sm font-label-caps text-[10px] text-on-surface-variant">OPTIMIZING FOR SPEED</div>
+</div>
+</div>
+</div>
+<!-- Side Sidebar Panels -->
+<div class="col-span-4 space-y-lg">
+<!-- Strategy Selector -->
+<div class="glass-panel p-lg rounded-xl">
+<h3 class="font-label-caps text-on-surface-variant mb-md flex items-center justify-between">
+                        STRATEGY SELECTOR
+                        <span class="material-symbols-outlined text-sm" data-icon="info">info</span>
+</h3>
+<div class="space-y-0 relative">
+<!-- Hybrid Adaptive Card (Transitioning) -->
+<div class="p-md rounded-lg bg-surface-container-high border border-amber-500/50 shadow-[0_0_15px_rgba(255,191,0,0.1)] amber-pulse relative z-10 mb-md">
+<div class="flex justify-between items-center mb-xs">
+<div class="flex items-center gap-sm">
+<span class="font-label-caps text-amber-500 text-xs">HYBRID ADAPTIVE</span>
+<span class="px-sm py-0.5 bg-amber-500/20 text-amber-500 rounded-[2px] text-[8px] animate-pulse">TRANSITIONING...</span>
+</div>
+<span class="material-symbols-outlined text-sm text-amber-500" data-icon="sync">sync</span>
+</div>
+<p class="text-[10px] text-on-surface-variant mb-sm">AI-driven prioritization of hot-storage pages with predictive pre-caching.</p>
+<div class="space-y-2">
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full loading-bar w-full"></div>
+</div>
+<div class="flex justify-between text-[8px] font-label-caps text-amber-500/70">
+<span>BUFFERING CONTEXT...</span>
+<span>42%</span>
+</div>
+</div>
+</div>
+<!-- Transition Path Visual -->
+<div class="flex flex-col items-center py-2 relative z-0">
+<div class="w-[1px] h-4 bg-gradient-to-b from-amber-500/50 to-primary/50 relative">
+<span class="material-symbols-outlined text-[12px] text-primary transition-chevron absolute -bottom-2 -left-[6px]" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Blue-Green Cluster Card (Pending Target) -->
+<div class="p-md rounded-lg bg-primary/5 border border-dashed border-primary shadow-[0_0_20px_rgba(173,198,255,0.1)] relative z-10 group mt-2">
+<div class="flex justify-between items-center mb-xs">
+<div class="flex items-center gap-sm">
+<span class="font-label-caps text-primary text-xs">BLUE-GREEN CLUSTER</span>
+<span class="px-sm py-0.5 bg-primary/20 text-primary rounded-[2px] text-[8px] font-bold">SIMULATING...</span>
+</div>
+<span class="material-symbols-outlined text-sm text-primary" data-icon="pending">pending</span>
+</div>
+<div class="flex flex-wrap gap-xs mb-md">
+<span class="px-sm py-1 bg-primary/10 text-primary rounded text-[8px] font-code-md">ZERO RISK</span>
+<span class="px-sm py-1 bg-primary/10 text-primary rounded text-[8px] font-code-md">HIGH RESOURCE</span>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[8px] font-label-caps text-primary/60">
+<span class="">READINESS CHECK</span>
+<span class="">VALIDATING</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary/40 w-[60%]"></div>
+</div>
+</div>
+</div>
+<!-- Post-Copy Live (Disabled) -->
+<div class="p-md rounded-lg bg-white/5 border border-white/5 opacity-40 grayscale mt-md">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-caps text-on-surface-variant text-xs">POST-COPY LIVE</span>
+<span class="material-symbols-outlined text-sm text-outline" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+</div>
+<!-- Cancel Button -->
+<div class="mt-lg">
+<button class="w-full py-md rounded-lg bg-error-container/20 border border-error/30 text-error font-label-caps text-[10px] hover:bg-error-container/40 transition-all flex items-center justify-center gap-md">
+<span class="material-symbols-outlined text-sm" data-icon="cancel">cancel</span>
+                        CANCEL TRANSITION SIMULATION
+                    </button>
+</div>
+</div>
+</div>
+<!-- Security & Integrity Panel -->
+<div class="glass-panel p-lg rounded-xl relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<h3 class="font-label-caps text-on-surface-variant mb-md">INTEGRITY &amp; TRUST</h3>
+<div class="space-y-md">
+<div>
+<div class="flex justify-between mb-xs">
+<span class="text-[10px] font-label-caps text-on-surface-variant">KEY ROTATION</span>
+<span class="text-[10px] font-code-md text-tertiary">ACTIVE</span>
+</div>
+<div class="grid grid-cols-12 gap-1">
+<div class="h-1 bg-tertiary col-span-1 rounded-sm"></div>
+<div class="h-1 bg-tertiary col-span-1 rounded-sm"></div>
+<div class="h-1 bg-tertiary col-span-1 rounded-sm"></div>
+<div class="h-1 bg-tertiary col-span-1 rounded-sm"></div>
+<div class="h-1 bg-tertiary col-span-1 rounded-sm"></div>
+<div class="h-1 bg-white/10 col-span-1 rounded-sm"></div>
+<div class="h-1 bg-white/10 col-span-1 rounded-sm"></div>
+<div class="h-1 bg-white/10 col-span-1 rounded-sm"></div>
+<div class="h-1 bg-white/10 col-span-1 rounded-sm"></div>
+<div class="h-1 bg-white/10 col-span-1 rounded-sm"></div>
+<div class="h-1 bg-white/10 col-span-1 rounded-sm"></div>
+<div class="h-1 bg-white/10 col-span-1 rounded-sm"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-sm bg-surface-container-lowest rounded border border-white/5">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-sm text-primary" data-icon="shield_lock">shield_lock</span>
+<span class="text-xs font-body-sm text-on-surface">Checksum Hash</span>
+</div>
+<span class="text-[10px] font-code-md text-primary">SHA-512 VERIFIED</span>
+</div>
+<div class="flex items-center justify-between p-sm bg-surface-container-lowest rounded border border-white/5">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="masks">masks</span>
+<span class="text-xs font-body-sm text-on-surface">Masking Entropy</span>
+</div>
+<span class="text-[10px] font-code-md text-secondary">0.994 P(x)</span>
+</div>
+<button class="w-full mt-md border border-white/10 hover:border-tertiary/50 hover:bg-tertiary/5 py-sm rounded font-label-caps text-[10px] transition-all">
+                            GENERATE SECURITY AUDIT PDF
+                        </button>
+</div>
+</div>
+<!-- Resource Usage Gauge -->
+<div class="glass-panel p-lg rounded-xl text-center">
+<h3 class="font-label-caps text-on-surface-variant mb-lg">ORCHESTRATION LOAD</h3>
+<div class="relative inline-flex mb-md">
+<svg class="w-32 h-32 transform -rotate-90">
+<circle class="text-white/5" cx="64" cy="64" fill="transparent" r="56" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary transition-all duration-1000 gauge-jitter" cx="64" cy="64" fill="transparent" r="56" stroke="currentColor" stroke-dasharray="351.8" stroke-dashoffset="105.5" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-md font-bold text-on-surface">78%</span>
+<span class="text-[8px] font-label-caps text-outline">CPU UTIL</span>
+</div>
+</div>
+<div class="flex justify-between text-[10px] font-code-md text-on-surface-variant mt-sm">
+<span class="">NODE: ALPHA-1</span>
+<span class="">CORE: 14/16</span>
+</div>
+</div>
+</div>
+</div>
+<!-- System Logs Footer -->
+<div class="mt-lg glass-panel p-md rounded-xl border border-white/5 h-32 overflow-hidden relative">
+<div class="flex items-center gap-md mb-sm border-b border-white/5 pb-xs">
+<span class="font-label-caps text-[10px] text-outline">SYSTEM CONSOLE</span>
+<span class="w-1 h-1 bg-outline rounded-full"></span>
+<span class="font-code-md text-[10px] text-primary">SESSION: AC-9941 [SIM-MODE]</span>
+</div>
+<div class="font-code-md text-[11px] text-on-surface-variant space-y-1">
+<p class=""><span class="text-outline">[14:25:02]</span> <span class="text-primary font-bold">SIM:</span> Initiating Blue-Green simulation sequence from HYBRID_ADAPTIVE...</p>
+<p class=""><span class="text-outline">[14:25:05]</span> <span class="text-primary font-bold">SIM:</span> Validating node readiness for cluster pivot. Ping source: 0.2ms...</p>
+<p class=""><span class="text-outline">[14:25:08]</span> <span class="text-amber-500">WARN:</span> Orchestration load spike detected (78%). Throttling simulation buffers...</p>
+<p class=""><span class="text-outline">[14:25:12]</span> <span class="text-primary font-bold">SIM:</span> Mirroring active state to BG-CLUSTER-SHADOW-01. Data integrity: VERIFIED.</p>
+</div>
+<div class="absolute bottom-0 right-0 p-md">
+<button class="text-[10px] font-label-caps text-tertiary hover:underline">EXPAND FULL LOGS</button>
+</div>
+</div>
+</main>
+<!-- Floating Action for Mobile / Quick Action -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-50 group">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<div class="absolute right-full mr-sm bg-surface-container p-sm rounded border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
+<span class="font-label-caps text-[10px]">NEW MIGRATION TASK</span>
+</div>
+</button>
+<script>
+        // Micro-interaction for live metrics update
+        setInterval(() => {
+            const throughput = document.querySelector('.text-headline-md.text-primary');
+            if (throughput && !throughput.closest('.glass-panel').querySelector('.text-outline').innerText.includes('LOAD')) {
+                const val = (14 + Math.random() * 0.5).toFixed(1);
+                throughput.innerText = `${val} ms`;
+            }
+            
+            // Jitter for the Load ring value
+            const loadVal = document.querySelector('.text-headline-md.text-on-surface');
+            if (loadVal && loadVal.nextElementSibling?.innerText.includes('CPU')) {
+                const newVal = Math.floor(75 + Math.random() * 10);
+                loadVal.innerText = `${newVal}%`;
+            }
+        }, 1500);
+    </script>
+</body></html>
